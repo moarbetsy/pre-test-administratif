@@ -1,0 +1,3418 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZmarTests — Test immersif Agent(e) administratif(ve) · Word · Français · Excel</title>
+  <style>
+    :root{
+      --bleu-principal:#0b3d66;
+      --bleu-secondaire:#1b5e8a;
+      --bleu-accent:#2f82b8;
+      --fond:#eef3f8;
+      --fond-sombre:#0a2338;
+      --carte:#ffffff;
+      --texte:#1b2733;
+      --muted:#5c6b79;
+      --vert:#1b7f3a;
+      --vert-clair:#e8f5ee;
+      --orange:#c66a10;
+      --orange-clair:#fff4e5;
+      --rouge:#b3261e;
+      --rouge-clair:#fdeceb;
+      --bordure:#d7e0e8;
+      --bordure-forte:#b3c2d1;
+      --ombre:0 6px 18px rgba(11,61,102,.08);
+      --ombre-forte:0 14px 40px rgba(10,35,56,.18);
+      --jaune-surbrillance:#fff6b4;
+      --office-word:#185ABD;
+      --office-word-fonce:#103F81;
+      --office-word-clair:#D6E4F4;
+      --office-excel:#107C41;
+      --office-excel-fonce:#0B5A2F;
+      --office-excel-clair:#CFE7D9;
+      --office-gris:#F3F2F1;
+      --office-gris-bord:#E1DFDD;
+      --office-gris-hover:#EDEBE9;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:var(--fond);
+      color:var(--texte);
+      font-family:"Segoe UI",Roboto,Arial,sans-serif;
+      line-height:1.5;
+      -webkit-font-smoothing:antialiased;
+    }
+
+    .ecran{display:none}
+    .ecran.actif{display:block}
+
+    .conteneur{
+      max-width:1280px;
+      margin:0 auto;
+      padding:20px 16px 120px;
+    }
+
+    /* ====== Écran d'accueil ====== */
+    .hero{
+      background:linear-gradient(135deg,var(--bleu-principal) 0%,var(--bleu-secondaire) 100%);
+      color:#fff;
+      border-radius:16px;
+      padding:36px 32px;
+      box-shadow:var(--ombre-forte);
+      margin-bottom:22px;
+    }
+    .hero h1{margin:0 0 10px;font-size:1.75rem;letter-spacing:.2px;}
+    .hero .sous{margin:0 0 16px;opacity:.92;font-size:1rem;}
+    .badges{display:flex;gap:8px;flex-wrap:wrap}
+    .badge{
+      background:rgba(255,255,255,.15);
+      border:1px solid rgba(255,255,255,.25);
+      padding:5px 12px;border-radius:999px;font-size:.85rem;
+    }
+
+    .carte{
+      background:var(--carte);
+      border:1px solid var(--bordure);
+      border-radius:14px;
+      box-shadow:var(--ombre);
+      padding:22px;
+      margin-bottom:16px;
+    }
+    .carte h2{
+      margin:0 0 14px;color:var(--bleu-principal);font-size:1.15rem;
+      display:flex;align-items:center;gap:10px;
+    }
+    .carte h2 .num{
+      width:28px;height:28px;border-radius:50%;
+      background:var(--bleu-principal);color:#fff;
+      display:inline-flex;align-items:center;justify-content:center;
+      font-size:.85rem;font-weight:700;flex-shrink:0;
+    }
+
+    .apercu-sections{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:10px;margin-top:8px;
+    }
+    .aper-sect{
+      border:1px solid var(--bordure);
+      border-left:4px solid var(--bleu-accent);
+      border-radius:10px;padding:12px 14px;background:#fbfdff;
+    }
+    .aper-sect .lbl{font-weight:700;color:var(--bleu-principal);font-size:.95rem}
+    .aper-sect .inf{font-size:.88rem;color:#34495d;margin-top:3px}
+
+    .regles-grille{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:12px;
+    }
+    .regle{
+      border:1px solid var(--bordure);
+      border-left:4px solid var(--bleu-accent);
+      border-radius:10px;padding:12px 14px;background:#fbfdff;
+    }
+    .regle .titre{font-weight:700;color:var(--bleu-principal);margin-bottom:4px;font-size:.95rem}
+    .regle .texte{font-size:.9rem;color:#33485c}
+
+    .champs-grille{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    .champ{display:flex;flex-direction:column;gap:6px}
+    .champ label{font-weight:600;font-size:.9rem;color:#2b4154}
+    .champ input{
+      padding:10px 12px;border-radius:8px;border:1px solid var(--bordure-forte);
+      font-size:.95rem;background:#fff;font-family:inherit;
+    }
+    .champ input:focus{outline:2px solid var(--bleu-accent);border-color:var(--bleu-accent)}
+
+    .consentements{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+    .consent{
+      display:flex;align-items:flex-start;gap:10px;
+      padding:10px 12px;background:#f5f9fd;border:1px solid var(--bordure);
+      border-radius:8px;cursor:pointer;font-size:.92rem;
+    }
+    .consent input{margin-top:3px;flex-shrink:0}
+
+    .btn{
+      border:none;border-radius:10px;padding:12px 22px;
+      font-weight:700;cursor:pointer;font-size:.95rem;font-family:inherit;
+      transition:transform .15s ease,background .2s ease;
+    }
+    .btn:active{transform:translateY(1px)}
+    .btn:disabled{opacity:.5;cursor:not-allowed}
+    .btn-principal{background:var(--bleu-principal);color:#fff}
+    .btn-principal:hover:not(:disabled){background:#082f4f}
+    .btn-secondaire{background:#e8edf2;color:#233747;border:1px solid #c9d4de}
+    .btn-secondaire:hover:not(:disabled){background:#dde5ec}
+    .btn-danger{background:var(--rouge);color:#fff}
+    .actions-accueil{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+
+    /* ====== Écran de test ====== */
+    .barre-surveillance{
+      position:sticky;top:0;z-index:50;
+      background:var(--fond-sombre);color:#fff;padding:10px 16px;
+      display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;
+      align-items:center;border-bottom:2px solid var(--bleu-accent);
+      font-size:.88rem;
+    }
+    .surv-section{display:flex;align-items:center;gap:8px}
+    .pastille{
+      width:10px;height:10px;border-radius:50%;
+      background:var(--vert);
+      box-shadow:0 0 0 4px rgba(27,127,58,.2);
+      animation:pulse 2.5s ease-in-out infinite;
+    }
+    .pastille.alerte{background:var(--orange);box-shadow:0 0 0 4px rgba(198,106,16,.25)}
+    .pastille.critique{background:var(--rouge);box-shadow:0 0 0 4px rgba(179,38,30,.28)}
+    .pastille.pause{background:#8ba2b8;box-shadow:0 0 0 4px rgba(139,162,184,.25);animation:none}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+
+    .temps{
+      background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+      padding:6px 12px;border-radius:8px;font-weight:700;
+      font-variant-numeric:tabular-nums;
+    }
+    .temps.alerte-fin{background:rgba(179,38,30,.6);border-color:#e4a19d}
+    .temps.pause{background:rgba(139,162,184,.35);border-color:#c9d4de;color:#dce6ef}
+
+    .compteur-violations{display:flex;gap:4px;align-items:center;}
+    .point-v{
+      width:14px;height:14px;border-radius:50%;
+      background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);
+    }
+    .point-v.actif{background:var(--rouge);border-color:#fff}
+
+    .entete-test{
+      background:var(--carte);border:1px solid var(--bordure);border-radius:12px;
+      padding:16px 20px;margin:18px 0 14px;box-shadow:var(--ombre);
+    }
+    .entete-test h1{margin:0 0 6px;color:var(--bleu-principal);font-size:1.3rem;}
+    .entete-test .meta{display:flex;gap:8px;flex-wrap:wrap;font-size:.88rem;color:#34495d;}
+    .entete-test .meta span{background:#eef3f8;border:1px solid #d6e3ee;border-radius:20px;padding:3px 10px;}
+
+    .barre-progression{
+      background:var(--carte);border:1px solid var(--bordure);border-radius:10px;
+      padding:10px 14px;margin-bottom:14px;box-shadow:var(--ombre);
+    }
+    .ligne-progres{display:flex;justify-content:space-between;font-size:.88rem;margin-bottom:6px;color:#2b4154}
+    .voie{width:100%;height:10px;border-radius:999px;background:#e6edf4;overflow:hidden;border:1px solid #d2dce7}
+    .jauge{height:100%;width:0%;background:linear-gradient(90deg,var(--bleu-secondaire),var(--bleu-accent));transition:width .25s ease}
+
+    .section{
+      background:var(--carte);border:1px solid var(--bordure);border-radius:14px;
+      margin-bottom:16px;overflow:hidden;box-shadow:var(--ombre);
+      display:none;
+    }
+    .section.section-active{display:block;animation:fadein-section .25s ease-out;}
+    @keyframes fadein-section{
+      from{opacity:0;transform:translateY(6px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+
+    /* Stepper d'étapes */
+    .etape-indicateur{
+      background:var(--carte);border:1px solid var(--bordure);border-radius:10px;
+      padding:10px 16px;margin-bottom:14px;box-shadow:var(--ombre);
+      display:flex;justify-content:center;align-items:center;gap:14px;
+      flex-wrap:wrap;
+    }
+    .etape-pas{
+      display:flex;align-items:center;gap:8px;
+      padding:4px 12px;border-radius:999px;
+      transition:background .2s ease;cursor:pointer;
+    }
+    .etape-pas.actif{background:#eef6fc;}
+    .etape-pas.complete{background:var(--vert-clair);}
+    .etape-puce{
+      display:inline-flex;align-items:center;justify-content:center;
+      width:26px;height:26px;border-radius:50%;
+      background:#e6edf4;color:#5c6b79;font-weight:700;font-size:.82rem;
+      border:1px solid #d3ddea;flex-shrink:0;
+    }
+    .etape-pas.actif .etape-puce{background:var(--bleu-principal);color:#fff;border-color:var(--bleu-principal);box-shadow:0 0 0 3px rgba(11,61,102,.15);}
+    .etape-pas.complete .etape-puce{background:var(--vert);color:#fff;border-color:var(--vert);}
+    .etape-libelle{font-weight:600;color:#1c324a;font-size:.92rem;}
+    .etape-pas:not(.actif):not(.complete) .etape-libelle{color:#5c6b79;font-weight:500;}
+    .etape-fleche{color:#a8b6c4;font-size:1rem;user-select:none;}
+    .section-entete{
+      background:linear-gradient(90deg,#edf5fc,#ffffff);
+      border-bottom:1px solid var(--bordure);padding:14px 20px;
+      display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    }
+    .section-entete .gauche h2{margin:0 0 2px;color:var(--bleu-principal);font-size:1.1rem;display:flex;align-items:center;gap:8px}
+    .section-entete .gauche .lead{margin:0;color:var(--muted);font-size:.9rem}
+    .section-entete .droite{display:flex;gap:8px;align-items:center;font-size:.82rem;color:#34495d}
+    .chip-temps{
+      background:#e8f1fb;border:1px solid #cfe0f0;color:#17456c;
+      padding:3px 10px;border-radius:999px;font-weight:600;font-variant-numeric:tabular-nums;
+    }
+    .chip-temps.chaud{background:var(--orange-clair);border-color:#f2d0a3;color:#8a4e0a}
+
+    .section.section-word .gauche h2:before{content:"W";width:22px;height:22px;background:var(--office-word);border-radius:4px;color:#fff;font-weight:900;font-size:.8rem;display:inline-flex;align-items:center;justify-content:center;font-family:Arial,sans-serif;}
+    .section.section-excel .gauche h2:before{content:"X";width:22px;height:22px;background:var(--office-excel);border-radius:4px;color:#fff;font-weight:900;font-size:.8rem;display:inline-flex;align-items:center;justify-content:center;font-family:Arial,sans-serif;}
+    .section.section-francais .gauche h2:before{content:"Fr";width:26px;height:22px;background:#5A3E7D;border-radius:4px;color:#fff;font-weight:700;font-size:.72rem;display:inline-flex;align-items:center;justify-content:center;font-family:"Segoe UI",Arial,sans-serif;letter-spacing:.3px;}
+    .aper-sect.aper-francais{border-left-color:#5A3E7D}
+    .aper-sect.aper-francais .lbl{color:#3E2956}
+
+    .onboarding{
+      background:#f1f7fd;border:1px solid #cfe0f0;border-radius:10px;
+      padding:12px 14px;margin:12px 14px;font-size:.9rem;color:#1c3a56;
+    }
+    .onboarding ul{margin:6px 0 0 20px;padding:0}
+    .onboarding li{margin:2px 0}
+
+    /* ====== Simulateurs Office — aspect Windows authentique ====== */
+    .simulateur{padding:14px;display:grid;grid-template-columns:1fr 340px;gap:14px;}
+    .zone-app{
+      background:var(--office-gris);
+      border:1px solid var(--bordure-forte);border-radius:8px;
+      overflow:hidden;display:flex;flex-direction:column;min-height:640px;position:relative;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,.6);
+    }
+
+    /* Barre de titre Office */
+    .barre-titre-office{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:4px 8px;font-size:.78rem;color:#323130;
+      background:linear-gradient(180deg,#f9f8f7,#eeecea);
+      border-bottom:1px solid var(--office-gris-bord);
+      gap:8px;min-height:30px;
+    }
+    .section-word .barre-titre-office{background:linear-gradient(180deg,#E7EEF8,#D0DCEE);}
+    .section-excel .barre-titre-office{background:linear-gradient(180deg,#DCEBE2,#C3DBCE);}
+    .barre-titre-office .qat{display:flex;gap:4px;align-items:center;}
+    .qat-btn{
+      width:22px;height:22px;border-radius:3px;background:transparent;
+      border:none;cursor:default;display:inline-flex;align-items:center;justify-content:center;
+      color:#5f5f5f;font-size:.78rem;
+    }
+    .qat-btn:hover{background:rgba(0,0,0,.05)}
+    .titre-doc{
+      flex:1;text-align:center;font-weight:600;color:#3f3f3f;
+      letter-spacing:.1px;font-size:.82rem;
+    }
+    .controles-fenetre{display:flex;gap:2px}
+    .ctrl-fen{
+      width:38px;height:22px;display:inline-flex;align-items:center;justify-content:center;
+      font-size:.7rem;color:#5f5f5f;background:transparent;border:none;cursor:default;
+    }
+    .ctrl-fen:hover{background:rgba(0,0,0,.06)}
+    .ctrl-fen.fermer:hover{background:#E81123;color:#fff}
+
+    /* Onglets ruban */
+    .ruban-onglets{
+      display:flex;background:var(--office-gris);border-bottom:1px solid var(--office-gris-bord);
+      padding:0 6px;gap:0;font-size:.82rem;
+    }
+    .ruban-onglets .onglet{
+      padding:8px 14px;color:#3b3a39;
+      border-bottom:3px solid transparent;cursor:default;
+      text-transform:uppercase;letter-spacing:.2px;font-size:.76rem;font-weight:600;
+    }
+    .ruban-onglets .onglet:hover{background:rgba(0,0,0,.04)}
+    .ruban-onglets .onglet.fichier{
+      background:var(--office-word);color:#fff;text-transform:none;
+      font-size:.82rem;font-weight:600;letter-spacing:0;padding:8px 16px;
+    }
+    .section-excel .ruban-onglets .onglet.fichier{background:var(--office-excel)}
+    .ruban-onglets .onglet.actif{color:var(--office-word);border-bottom-color:var(--office-word);background:#fff;font-weight:700;}
+    .section-excel .ruban-onglets .onglet.actif{color:var(--office-excel);border-bottom-color:var(--office-excel);}
+
+    /* Ruban */
+    .ruban{
+      background:#fff;border-bottom:1px solid var(--office-gris-bord);
+      padding:4px 6px;display:flex;gap:0;align-items:stretch;overflow-x:auto;
+    }
+    .ruban-groupe{
+      display:flex;flex-direction:column;padding:4px 8px;
+      border-right:1px solid var(--office-gris-bord);min-width:max-content;
+      position:relative;
+    }
+    .ruban-groupe:last-child{border-right:none}
+    .ruban-groupe-contenu{display:flex;gap:2px;align-items:center;flex:1;min-height:62px}
+    .ruban-groupe-titre{
+      font-size:.68rem;color:#605e5c;text-align:center;padding-top:2px;
+      border-top:1px solid transparent;margin-top:2px;
+    }
+    .mini-boutons{display:flex;flex-direction:column;gap:1px}
+    .mini-boutons .rbn-btn{height:22px;padding:2px 6px;font-size:.78rem;min-width:26px}
+
+    .rbn-btn{
+      background:transparent;border:1px solid transparent;border-radius:3px;
+      padding:4px 6px;cursor:default;font-size:.82rem;color:#252423;font-family:inherit;
+      display:inline-flex;align-items:center;justify-content:center;gap:3px;
+      min-width:28px;transition:background .1s ease;
+    }
+    .rbn-btn:hover{background:var(--office-gris-hover);border-color:var(--office-gris-bord)}
+    .rbn-btn.actif{background:#c7e0f4;border-color:#b2d3ed;color:var(--office-word)}
+    .section-excel .rbn-btn.actif{background:#BDE0CA;border-color:#9CCFB0;color:var(--office-excel-fonce)}
+    .rbn-btn.large{
+      flex-direction:column;min-width:56px;padding:4px 8px;gap:4px;
+      font-size:.72rem;color:#252423;
+    }
+    .rbn-btn.large .icone-large{
+      font-size:1.6rem;line-height:1;height:30px;display:flex;align-items:center;
+    }
+    .rbn-btn.large .etiquette{font-size:.7rem}
+
+    .rbn-select{
+      padding:3px 6px;border:1px solid var(--office-gris-bord);border-radius:2px;
+      background:#fff;font-size:.82rem;font-family:inherit;cursor:default;height:24px;
+    }
+    .rbn-select.long{min-width:110px}
+    .rbn-select.court{min-width:50px;width:54px}
+
+    .style-galerie{display:flex;gap:3px;align-items:center}
+    .style-item{
+      border:1px solid var(--office-gris-bord);background:#fff;border-radius:3px;
+      padding:4px 10px;font-size:.76rem;cursor:default;min-width:68px;text-align:center;
+      color:#252423;
+    }
+    .style-item:hover{background:var(--office-gris-hover)}
+    .style-item.h1{font-size:.95rem;color:#1f3864;font-weight:normal}
+    .style-item.h2{font-size:.85rem;color:#2e74b5;font-weight:normal}
+
+    /* Word : règle + page */
+    .regle-word{
+      background:#fff;border-bottom:1px solid var(--office-gris-bord);
+      height:20px;position:relative;overflow:hidden;
+      background-image:linear-gradient(90deg,#e5e5e5 1px,transparent 1px);
+      background-size:50px 100%;background-position:50px 0;
+    }
+    .regle-word:before{
+      content:"";position:absolute;top:2px;bottom:2px;left:50px;right:50px;
+      background:repeating-linear-gradient(90deg,#fff 0 9px,#d4d4d4 9px 10px);
+      border-left:1px solid #b0b0b0;border-right:1px solid #b0b0b0;
+    }
+
+    .zone-page-word{
+      flex:1;overflow:auto;background:#E3E3E3;padding:18px 24px;
+    }
+    .page-word{
+      background:#fff;width:100%;max-width:780px;margin:0 auto 18px;
+      min-height:900px;padding:60px 72px;
+      box-shadow:0 2px 6px rgba(0,0,0,.12);
+      font-family:"Calibri","Segoe UI",Arial,sans-serif;font-size:11pt;line-height:1.5;color:#222;
+      outline:none;
+    }
+    .page-word h1{font-size:20pt;color:#1f3864;font-weight:normal;margin:12px 0 8px}
+    .page-word h2{font-size:16pt;color:#2e74b5;font-weight:normal;margin:10px 0 6px}
+    .page-word p{margin:6px 0}
+    .page-word ul,.page-word ol{margin:6px 0 6px 28px;padding:0}
+    .page-word .centre{text-align:center}
+    .page-word table.tbl-word{border-collapse:collapse;margin:10px 0;}
+    .page-word table.tbl-word th,.page-word table.tbl-word td{
+      border:1px solid #8fa4b8;padding:6px 10px;min-width:90px;
+    }
+    .page-word table.tbl-word th{background:#e7eef6;font-weight:700;text-align:left}
+    .highlight-cible{background:var(--jaune-surbrillance) !important;transition:background .3s ease;border-radius:2px;padding:1px 0}
+
+    .statut-word{
+      background:var(--office-word);color:#fff;
+      padding:3px 12px;font-size:.72rem;
+      display:flex;justify-content:space-between;align-items:center;gap:16px;
+    }
+    .statut-word .gauche-st, .statut-word .droite-st{display:flex;gap:14px;align-items:center}
+
+    /* ====== Excel : zone nom + barre formule ====== */
+    .barre-nom-formule{
+      background:#fff;border-bottom:1px solid var(--office-gris-bord);
+      padding:3px 6px;display:flex;align-items:center;gap:6px;
+      font-family:"Calibri","Segoe UI",Arial,sans-serif;font-size:.88rem;
+    }
+    .zone-nom{
+      background:#fff;border:1px solid var(--office-gris-bord);border-radius:2px;
+      padding:3px 8px;min-width:72px;font-weight:500;color:#252423;
+      display:flex;align-items:center;justify-content:space-between;gap:4px;
+    }
+    .zone-nom .fleche{font-size:.6rem;color:#605e5c}
+    .btn-fx{
+      display:inline-flex;align-items:center;gap:4px;
+      padding:3px 6px;color:var(--office-excel-fonce);font-style:italic;
+      font-weight:700;font-family:serif;font-size:.9rem;
+      border:1px solid transparent;border-radius:2px;cursor:default;
+    }
+    .btn-fx:hover{background:var(--office-gris-hover)}
+    .input-formule{
+      flex:1;padding:3px 8px;border:1px solid var(--office-gris-bord);border-radius:2px;
+      font-family:inherit;font-size:.92rem;outline:none;background:#fff;min-height:22px;
+    }
+    .input-formule:focus{border-color:var(--office-excel);box-shadow:0 0 0 1px var(--office-excel)}
+
+    .grille-excel{flex:1;overflow:auto;background:#fff;position:relative;}
+    table.tableur{
+      border-collapse:separate;border-spacing:0;
+      font-size:.88rem;font-family:"Calibri","Segoe UI",Arial,sans-serif;
+      background:#fff;
+    }
+    table.tableur th,table.tableur td{
+      border-right:1px solid #d4d4d4;border-bottom:1px solid #d4d4d4;
+      min-width:86px;width:86px;height:20px;padding:1px 5px;
+      text-align:left;vertical-align:middle;position:relative;background:#fff;
+    }
+    table.tableur thead th{
+      background:linear-gradient(180deg,#F5F5F5,#E4E4E4);
+      font-weight:500;text-align:center;color:#444;
+      font-size:.78rem;position:sticky;top:0;z-index:3;
+      border-top:1px solid #d4d4d4;height:22px;
+    }
+    table.tableur thead th:first-child{
+      width:32px;min-width:32px;left:0;z-index:4;
+    }
+    table.tableur tbody th{
+      background:linear-gradient(90deg,#F5F5F5,#E4E4E4);font-weight:500;
+      text-align:center;color:#444;font-size:.78rem;
+      width:32px;min-width:32px;padding:0 4px;position:sticky;left:0;z-index:2;
+      border-left:1px solid #d4d4d4;
+    }
+    table.tableur td{cursor:cell;user-select:none;color:#000;}
+    table.tableur td.active{
+      outline:2px solid var(--office-excel);outline-offset:-2px;z-index:2;
+    }
+    table.tableur td.selectionnee{
+      background:rgba(16,124,65,.14);
+    }
+    table.tableur td.selectionnee.numerique{background:rgba(16,124,65,.14)}
+    table.tableur td.selectionnee.active{background:#fff}
+    table.tableur td.pre-rempli{background:#fff}
+    table.tableur td.pre-rempli.selectionnee{background:rgba(16,124,65,.14)}
+    table.tableur td.numerique{text-align:right;font-variant-numeric:tabular-nums}
+    table.tableur td.erreur{color:var(--rouge);font-weight:600;background:var(--rouge-clair)}
+    table.tableur td.cible-hint{box-shadow:inset 0 0 0 3px var(--orange)}
+    table.tableur th.col-active, table.tableur th.row-active{
+      background:linear-gradient(180deg,#BDE0CA,#9CCFB0);color:var(--office-excel-fonce);font-weight:700;
+    }
+    table.tableur th.col-selection, table.tableur th.row-selection{
+      background:linear-gradient(180deg,#DCEFE3,#C0DFCC);color:var(--office-excel-fonce);
+    }
+    /* Mode édition de formule : cellules pointées avec « marching ants » */
+    table.tableur td.ref-pointee{
+      outline:2px dashed #1976d2 !important;outline-offset:-2px;
+      background:rgba(25,118,210,.10) !important;
+      animation:fourmis 1s linear infinite;
+    }
+    @keyframes fourmis{
+      from{outline-color:#1976d2;}
+      50%{outline-color:#42a5f5;}
+      to{outline-color:#1976d2;}
+    }
+    .input-formule.en-edition{
+      border-color:#1976d2 !important;
+      box-shadow:0 0 0 1px #1976d2 !important;
+      background:#f5fbff !important;
+    }
+    .grille-excel{user-select:none;}
+    .grille-excel.en-selection{cursor:cell;}
+    .grille-excel.ref-formule-actif{cursor:cell;}
+
+    /* Onglets de feuilles Excel */
+    .onglets-feuilles{
+      display:flex;align-items:center;gap:0;
+      background:#fff;border-top:1px solid var(--office-gris-bord);
+      padding:0 8px;font-size:.8rem;height:28px;
+    }
+    .fleches-feuilles{display:flex;gap:2px;margin-right:8px}
+    .fleches-feuilles button{
+      width:20px;height:20px;background:transparent;border:none;color:#605e5c;
+      cursor:default;font-size:.8rem;
+    }
+    .fleches-feuilles button:hover{background:var(--office-gris-hover)}
+    .onglet-feuille{
+      padding:4px 14px;background:transparent;border:1px solid transparent;
+      border-top-left-radius:3px;border-top-right-radius:3px;color:#444;
+      cursor:default;font-size:.82rem;
+    }
+    .onglet-feuille.actif{
+      background:#fff;border-color:var(--office-gris-bord);border-bottom:none;
+      color:var(--office-excel-fonce);font-weight:600;
+      position:relative;top:1px;padding-bottom:5px;
+    }
+    .onglet-feuille.ajouter{color:#605e5c;font-size:1rem;padding:4px 8px}
+
+    .statut-excel{
+      background:var(--office-excel);color:#fff;
+      padding:3px 12px;font-size:.72rem;
+      display:flex;justify-content:space-between;align-items:center;gap:16px;
+    }
+    .statut-excel .gauche-st, .statut-excel .droite-st{display:flex;gap:14px;align-items:center}
+
+    /* Panneau des tâches */
+    .panneau-taches{
+      background:#fff;border:1px solid var(--bordure);border-radius:10px;padding:14px;
+      display:flex;flex-direction:column;gap:12px;max-height:680px;overflow-y:auto;
+    }
+    .panneau-taches h3{margin:0;color:var(--bleu-principal);font-size:1rem}
+    .tache{
+      border:1px solid var(--bordure);border-radius:8px;padding:10px 12px;
+      background:#fbfdff;font-size:.9rem;position:relative;cursor:pointer;
+      transition:border-color .15s ease;
+    }
+    .tache:hover{border-color:var(--bleu-accent)}
+    .tache.active{border-color:var(--bleu-accent);background:#eef6fc;box-shadow:0 2px 6px rgba(47,130,184,.15)}
+    .tache.reussie{border-color:var(--vert);background:var(--vert-clair)}
+    .tache.reussie:after{
+      content:"";position:absolute;top:8px;right:10px;width:18px;height:18px;
+      background:var(--vert);border-radius:50%;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='white' d='M6.5 11.5 3 8l1.4-1.4 2.1 2.1 5.1-5.1L13 5z'/%3E%3C/svg%3E");
+      background-size:cover;
+    }
+    .tache-titre{font-weight:700;color:#1c324a;margin-bottom:4px;padding-right:28px}
+    .tache-description{color:#384a5e;font-size:.88rem}
+    .tache-meta{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--muted);margin-top:8px;gap:8px;flex-wrap:wrap;}
+    .tache-efficacite{
+      display:inline-block;padding:2px 8px;border-radius:10px;
+      background:#e6edf4;color:#2b4154;font-weight:600;
+    }
+    .tache.reussie .tache-efficacite{background:var(--vert);color:#fff}
+    .btn-indice{
+      background:#fff4e5;color:#8a4e0a;border:1px solid #f2d0a3;
+      border-radius:8px;padding:4px 10px;font-size:.78rem;font-weight:600;
+      cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:4px;
+      transition:background .15s ease;
+    }
+    .btn-indice:hover:not(:disabled){background:#fce6c1}
+    .btn-indice:disabled{opacity:.55;cursor:not-allowed}
+    .btn-indice .cle{font-weight:900;font-size:.85rem}
+    .indice-contenu{
+      margin-top:8px;padding:8px 10px;background:#fff9ec;border:1px solid #f2dfb0;
+      border-left:3px solid var(--orange);border-radius:6px;
+      font-size:.85rem;color:#5a3a0a;line-height:1.45;display:none;
+    }
+    .indice-contenu.visible{display:block;animation:ouvrir .18s ease-out}
+    .indice-contenu strong{color:#8a4e0a}
+    .indice-utilise-tag{
+      display:inline-block;background:#fce6c1;color:#8a4e0a;
+      padding:1px 7px;border-radius:8px;font-size:.72rem;font-weight:600;
+      margin-left:6px;
+    }
+    @keyframes ouvrir{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+
+    .actions-pied{
+      position:fixed;bottom:0;left:0;right:0;
+      background:rgba(255,255,255,.95);backdrop-filter:blur(8px);
+      border-top:1px solid var(--bordure);padding:12px 16px;
+      display:flex;justify-content:space-between;gap:10px;z-index:40;
+      box-shadow:0 -4px 16px rgba(11,61,102,.08);
+      align-items:center;
+    }
+    .actions-pied .gauche-pied,
+    .actions-pied .droite-pied{display:flex;gap:10px;align-items:center;}
+    .btn-suivant{background:var(--bleu-principal);color:#fff;}
+    .btn-suivant:hover:not(:disabled){background:#082f4f;}
+    .btn-precedent{background:#e8edf2;color:#233747;border:1px solid #c9d4de;}
+    .btn-precedent:hover:not(:disabled){background:#dde5ec;}
+
+    /* ====== Résultats ====== */
+    .bloc-score-principal{
+      background:linear-gradient(135deg,var(--bleu-principal),var(--bleu-secondaire));
+      color:#fff;border-radius:16px;padding:28px;
+      display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;
+      margin-bottom:18px;box-shadow:var(--ombre-forte);
+    }
+    .cercle-score{
+      width:140px;height:140px;border-radius:50%;
+      background:conic-gradient(#fff var(--pct,0%),rgba(255,255,255,.18) 0);
+      display:flex;align-items:center;justify-content:center;padding:10px;position:relative;
+    }
+    .cercle-score:before{
+      content:"";position:absolute;inset:14px;border-radius:50%;background:var(--bleu-principal);
+    }
+    .cercle-score span{position:relative;z-index:1;font-size:2.2rem;font-weight:800;}
+    .info-score h2{margin:0 0 8px;font-size:1.6rem}
+    .info-score .verdict{font-size:1.05rem;opacity:.95}
+    .info-score .complement{margin-top:8px;opacity:.85;font-size:.92rem}
+
+    .grille-sections{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px;}
+    .carte-section{
+      background:var(--carte);border:1px solid var(--bordure);border-radius:12px;
+      padding:14px;box-shadow:var(--ombre);
+    }
+    .carte-section h3{margin:0 0 8px;color:var(--bleu-principal);font-size:1rem}
+    .mini-voie{height:10px;background:#e8eef5;border-radius:999px;overflow:hidden;border:1px solid #d3ddea;margin-bottom:8px}
+    .mini-jauge{height:100%;width:0%;background:linear-gradient(90deg,var(--bleu-secondaire),var(--bleu-accent))}
+    .carte-section .score-txt{font-size:1.1rem;font-weight:700;color:#1c324a}
+    .carte-section .detail{font-size:.85rem;color:var(--muted);margin-top:4px}
+
+    /* Benchmark */
+    .bloc-benchmark{
+      background:var(--carte);border:1px solid var(--bordure);border-radius:14px;
+      padding:18px;margin-bottom:18px;box-shadow:var(--ombre);
+    }
+    .bloc-benchmark h2{margin:0 0 6px;color:var(--bleu-principal);font-size:1.15rem}
+    .bloc-benchmark .source{font-size:.82rem;color:var(--muted);margin-bottom:14px}
+    .bm-ligne{display:grid;grid-template-columns:150px 1fr auto;gap:10px;align-items:center;margin:10px 0}
+    .bm-ligne .nom{font-weight:600;color:#1c324a;font-size:.9rem}
+    .bm-piste{
+      position:relative;height:22px;background:linear-gradient(90deg,#fdeceb 0%,#fff4e5 50%,#e8f5ee 100%);
+      border:1px solid #d3ddea;border-radius:11px;overflow:visible;
+    }
+    .bm-piste .seuil{
+      position:absolute;top:-2px;bottom:-2px;width:2px;background:#8ba2b8;
+    }
+    .bm-piste .seuil.mediane{background:#5c6b79}
+    .bm-piste .candidat{
+      position:absolute;top:50%;transform:translate(-50%,-50%);
+      width:18px;height:18px;border-radius:50%;
+      background:var(--bleu-principal);border:3px solid #fff;box-shadow:0 2px 6px rgba(11,61,102,.35);
+    }
+    .bm-pct{font-weight:700;color:#1c324a;font-size:.92rem;min-width:54px;text-align:right}
+    .bm-legende{font-size:.78rem;color:var(--muted);display:flex;gap:16px;margin-top:8px;flex-wrap:wrap}
+    .bm-legende span:before{content:"■";margin-right:4px}
+    .bm-legende .leg-bas:before{color:#e29492}
+    .bm-legende .leg-mid:before{color:#e8a865}
+    .bm-legende .leg-haut:before{color:#6ecd8e}
+    .bm-legende .leg-cand:before{color:var(--bleu-principal)}
+
+    .bloc-integrite{
+      background:var(--carte);border:1px solid var(--bordure);border-radius:14px;
+      padding:18px;margin-bottom:18px;box-shadow:var(--ombre);
+    }
+    .bloc-integrite h2{margin:0 0 14px;color:var(--bleu-principal);font-size:1.15rem}
+    .integrite-sommaire{
+      display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;
+      padding:14px;border-radius:10px;margin-bottom:14px;
+    }
+    .integrite-sommaire.valide{background:var(--vert-clair);border:1px solid #b9e3c6}
+    .integrite-sommaire.attention{background:var(--orange-clair);border:1px solid #f2d0a3}
+    .integrite-sommaire.critique{background:var(--rouge-clair);border:1px solid #f0c2bf}
+    .icone-verdict{
+      width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+      color:#fff;font-size:1.8rem;font-weight:800;
+    }
+    .valide .icone-verdict{background:var(--vert)}
+    .attention .icone-verdict{background:var(--orange)}
+    .critique .icone-verdict{background:var(--rouge)}
+
+    .liste-incidents{list-style:none;padding:0;margin:0}
+    .liste-incidents li{
+      padding:10px 12px;border-left:3px solid var(--orange);
+      background:#fff8ef;border-radius:0 8px 8px 0;margin-bottom:6px;font-size:.9rem;
+    }
+    .liste-incidents li.grave{border-left-color:var(--rouge);background:var(--rouge-clair)}
+    .liste-incidents li .horodatage{color:var(--muted);font-size:.82rem;margin-left:6px}
+
+    .correction-item{
+      border:1px solid #d8e3ed;border-radius:10px;padding:12px;margin:10px 0;background:#fff;
+    }
+    .correction-item.bonne{border-left:5px solid var(--vert)}
+    .correction-item.mauvaise{border-left:5px solid var(--rouge)}
+    .etat{font-weight:700;margin-bottom:6px}
+    .etat.bonne{color:var(--vert)}
+    .etat.mauvaise{color:var(--rouge)}
+    .muted{color:var(--muted)}
+    .tip{margin-top:8px;background:#fff7e8;border:1px solid #f2dfb0;border-radius:8px;padding:8px;font-size:.9rem;}
+    .methode-analyse{margin-top:8px;background:#eef5fb;border:1px solid #c9ddee;border-radius:8px;padding:8px;font-size:.9rem;}
+    .methode-analyse strong{color:var(--bleu-principal)}
+
+    /* ====== Modales ====== */
+    .voile{
+      position:fixed;inset:0;background:rgba(10,35,56,.7);backdrop-filter:blur(4px);
+      display:none;align-items:center;justify-content:center;z-index:200;padding:16px;
+    }
+    .voile.visible{display:flex}
+    .modal{
+      background:#fff;border-radius:14px;max-width:520px;width:100%;
+      box-shadow:var(--ombre-forte);overflow:hidden;animation:apparaitre .2s ease-out;
+    }
+    @keyframes apparaitre{from{transform:translateY(10px);opacity:0}to{transform:translateY(0);opacity:1}}
+    .modal-entete{
+      padding:18px 22px;background:#fdeceb;border-bottom:1px solid #f0c2bf;
+      color:var(--rouge);font-weight:700;font-size:1.05rem;
+      display:flex;align-items:center;gap:10px;
+    }
+    .modal-entete.info{background:#e8f1fb;border-bottom-color:#cfe0f0;color:var(--bleu-principal)}
+    .modal-entete .icone{
+      width:32px;height:32px;border-radius:50%;background:var(--rouge);color:#fff;
+      display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:800;
+    }
+    .modal-entete.info .icone{background:var(--bleu-principal)}
+    .modal-corps{padding:18px 22px;font-size:.95rem;color:#2b3a4a}
+    .modal-corps p{margin:0 0 10px}
+    .modal-corps .compte-strikes{
+      background:#fdf4f3;border:1px solid #f0c2bf;border-radius:8px;
+      padding:10px;margin-top:10px;font-size:.9rem;
+    }
+    .modal-corps .pause-note{
+      background:#e8f1fb;border:1px solid #cfe0f0;border-radius:8px;
+      padding:8px 10px;margin-top:10px;font-size:.88rem;color:#1c3a56;
+    }
+    .modal-corps .champ-dialogue{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+    .modal-corps .champ-dialogue label{font-size:.88rem;font-weight:600;color:#2b4154}
+    .modal-corps .champ-dialogue input{padding:8px 10px;border:1px solid var(--bordure-forte);border-radius:6px;font-family:inherit;font-size:.95rem}
+    .modal-pied{
+      padding:12px 22px;background:#f7f9fc;border-top:1px solid var(--bordure);
+      display:flex;justify-content:flex-end;gap:8px;
+    }
+
+    /* ====== Section Français ====== */
+    .zone-francais{
+      padding:18px 20px;display:grid;grid-template-columns:1fr;gap:14px;
+      background:linear-gradient(180deg,#faf7ff 0%,#ffffff 100%);
+    }
+    .francais-intro{
+      background:#f2ecf8;border:1px solid #d9c9ec;border-left:4px solid #5A3E7D;
+      border-radius:10px;padding:12px 14px;font-size:.9rem;color:#3E2956;
+      display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    }
+    .francais-intro .progres-francais{
+      font-weight:700;color:#3E2956;background:#fff;border:1px solid #d9c9ec;
+      border-radius:16px;padding:4px 12px;font-size:.85rem;
+    }
+    .question-francais{
+      background:#fff;border:1px solid var(--bordure);border-radius:12px;
+      padding:16px 20px;box-shadow:var(--ombre);border-left:4px solid #c3b2d8;
+      transition:border-color .2s ease,box-shadow .2s ease;
+    }
+    .question-francais.reussie{border-left-color:var(--vert);background:var(--vert-clair)}
+    .question-francais.ratee{border-left-color:var(--rouge);background:#fef6f5}
+    .qf-entete{
+      display:flex;justify-content:space-between;align-items:center;
+      margin-bottom:10px;gap:10px;flex-wrap:wrap;
+    }
+    .qf-numero{
+      font-weight:700;color:#5A3E7D;background:#efe7f7;border:1px solid #d9c9ec;
+      padding:3px 10px;border-radius:12px;font-size:.78rem;
+    }
+    .qf-etat{
+      padding:3px 10px;border-radius:12px;background:#e6edf4;color:#2b4154;
+      font-weight:600;font-size:.78rem;
+    }
+    .qf-etat.reussi{background:var(--vert);color:#fff}
+    .qf-etat.rate{background:var(--rouge);color:#fff}
+    .qf-enonce{
+      font-size:1rem;color:#1c324a;margin-bottom:14px;
+      font-weight:600;line-height:1.5;
+    }
+    .qf-enonce code{
+      background:#f4effb;color:#3E2956;padding:1px 6px;border-radius:4px;
+      font-family:"Segoe UI",Arial,sans-serif;font-weight:700;
+    }
+    .qf-choix{display:flex;flex-direction:column;gap:8px}
+    .choix-item{
+      display:flex;align-items:center;gap:12px;
+      border:1px solid var(--bordure);background:#fbfdff;
+      padding:10px 14px;border-radius:8px;cursor:pointer;
+      transition:border-color .15s ease,background .15s ease,transform .1s ease;
+      user-select:none;
+    }
+    .choix-item:hover{border-color:#b49ad3;background:#f7f3fb}
+    .choix-item.selectionne{border-color:#5A3E7D;background:#efe7f7;box-shadow:0 2px 8px rgba(90,62,125,.2)}
+    .choix-item.correct{border-color:var(--vert);background:var(--vert-clair)}
+    .choix-item.correct .choix-lettre{background:var(--vert);color:#fff}
+    .choix-item.incorrect{border-color:var(--rouge);background:var(--rouge-clair)}
+    .choix-item.incorrect .choix-lettre{background:var(--rouge);color:#fff}
+    .choix-item input[type="radio"]{
+      width:0;height:0;opacity:0;margin:0;padding:0;pointer-events:none;
+    }
+    .choix-lettre{
+      width:30px;height:30px;display:flex;align-items:center;justify-content:center;
+      background:#edf2f7;border-radius:50%;font-weight:700;color:#3e4c5e;
+      font-size:.9rem;flex-shrink:0;transition:background .15s ease;
+    }
+    .choix-item.selectionne .choix-lettre{background:#5A3E7D;color:#fff}
+    .choix-texte{flex:1;color:#1c324a;font-size:.95rem;line-height:1.4}
+    .qf-pied{
+      display:flex;justify-content:flex-start;align-items:center;gap:10px;
+      margin-top:12px;flex-wrap:wrap;
+    }
+    .qf-pied .btn-indice{flex-shrink:0}
+    .feedback-reussi, .feedback-rate{
+      padding:6px 12px;border-radius:8px;font-size:.85rem;font-weight:600;
+    }
+    .feedback-reussi{background:var(--vert);color:#fff;display:none}
+    .feedback-rate{background:var(--rouge-clair);color:var(--rouge);border:1px solid #f0c2bf;display:none}
+    .question-francais.reussie .feedback-reussi{display:inline-block}
+    .question-francais.ratee .feedback-rate{display:inline-block}
+
+    @media (max-width:900px){
+      .grille-sections{grid-template-columns:1fr}
+      .champs-grille{grid-template-columns:1fr}
+      .simulateur{grid-template-columns:1fr}
+      .bloc-score-principal{grid-template-columns:1fr;text-align:center}
+      .cercle-score{justify-self:center}
+      .barre-surveillance{grid-template-columns:1fr 1fr;font-size:.78rem}
+      .bm-ligne{grid-template-columns:1fr;gap:4px}
+      .bm-ligne .bm-pct{text-align:left}
+      .zone-francais{padding:14px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================== ÉCRAN D'ACCUEIL ================== -->
+  <div id="ecran-accueil" class="ecran actif">
+    <div class="conteneur">
+      <div class="hero">
+        <h1>Test immersif — Agent(e) administratif(ve)</h1>
+        <p class="sous">Évaluation de présélection inspirée du format ZmarTests : mises en situation Microsoft Word et Excel en environnement simulé Windows, questions de français (orthographe, grammaire, vocabulaire professionnel), avec possibilité de demander des indices.</p>
+        <div class="badges">
+          <span class="badge">Durée totale : 40 min</span>
+          <span class="badge">3 sections · 20 questions</span>
+          <span class="badge">Notation binaire : 0 % ou 100 %</span>
+          <span class="badge">Environnement surveillé</span>
+          <span class="badge">Indices disponibles</span>
+        </div>
+      </div>
+
+      <div class="carte">
+        <h2><span class="num">1</span>Aperçu des sections</h2>
+        <div class="apercu-sections">
+          <div class="aper-sect aper-francais">
+            <div class="lbl">1. Français — compétences linguistiques</div>
+            <div class="inf">10 questions à choix multiples · orthographe, grammaire, conjugaison, anglicismes, vocabulaire professionnel · 10 min</div>
+          </div>
+          <div class="aper-sect">
+            <div class="lbl">2. Microsoft Word</div>
+            <div class="inf">5 tâches pratiques dans un éditeur simulé (style Windows) · mise en forme, styles, tableau · 15 min</div>
+          </div>
+          <div class="aper-sect">
+            <div class="lbl">3. Microsoft Excel</div>
+            <div class="inf">5 tâches pratiques dans un tableur simulé (style Windows) · SOMME, SI, MOYENNE, RECHERCHEV, NB.SI · 15 min</div>
+          </div>
+        </div>
+        <div style="margin-top:10px;font-size:.88rem;color:var(--muted)">
+          <strong>📍 Déroulement séquentiel :</strong> les sections s'enchaînent une à la fois (Français → Word → Excel). Vous pouvez revenir à une section précédente avec le bouton <em>« Précédent »</em>.
+        </div>
+      </div>
+
+      <div class="carte">
+        <h2><span class="num">2</span>Mesures d'intégrité et règles de notation</h2>
+        <div class="regles-grille">
+          <div class="regle">
+            <div class="titre">Suivi de l'activité du navigateur</div>
+            <div class="texte">Tout changement d'onglet, ouverture de fenêtre ou perte de focus est enregistré et signalé au recruteur.</div>
+          </div>
+          <div class="regle">
+            <div class="titre">Détection des sessions simultanées</div>
+            <div class="texte">Il est impossible de se connecter à la même évaluation depuis plusieurs appareils en parallèle; une aide en direct par un tiers est ainsi empêchée.</div>
+          </div>
+          <div class="regle">
+            <div class="titre">Environnement virtualisé clos</div>
+            <div class="texte">Les tests Word et Excel se déroulent dans une machine virtuelle simulée : copier/coller, clic droit et accès aux fichiers locaux sont bloqués.</div>
+          </div>
+          <div class="regle">
+            <div class="titre">Notation binaire par tâche</div>
+            <div class="texte">Chaque tâche est évaluée en <strong>tout ou rien</strong> : la tâche est réussie (100 %) ou ne l'est pas (0 %). La méthode choisie (raccourci, bouton, menu) n'influence pas la note.</div>
+          </div>
+          <div class="regle">
+            <div class="titre">Indices disponibles</div>
+            <div class="texte">Chaque tâche Word et Excel comporte un bouton <strong>« Indice »</strong>. Vous pouvez le consulter à tout moment. L'utilisation d'un indice est enregistrée dans le rapport mais ne change pas la note.</div>
+          </div>
+          <div class="regle">
+            <div class="titre">Chronomètre équitable</div>
+            <div class="texte">Le chrono est <strong>automatiquement suspendu</strong> pendant les alertes système afin de ne pas pénaliser les incidents techniques courts.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="carte">
+        <h2><span class="num">3</span>Engagement du candidat</h2>
+        <div class="consentements">
+          <label class="consent">
+            <input type="checkbox" class="consent-chk" />
+            <span>Je certifie que je réponds personnellement au test, <strong>sans assistance externe</strong> (personne, IA générative, documents).</span>
+          </label>
+          <label class="consent">
+            <input type="checkbox" class="consent-chk" />
+            <span>J'accepte que la plateforme mette le navigateur <strong>en plein écran</strong> et surveille l'activité (changements d'onglet, pertes de focus, tentatives de copier-coller) durant l'évaluation.</span>
+          </label>
+          <label class="consent">
+            <input type="checkbox" class="consent-chk" />
+            <span>Je comprends que <strong>trois incidents</strong> de surveillance entraînent la soumission automatique du test et un signalement au recruteur.</span>
+          </label>
+        </div>
+        <div class="actions-accueil">
+          <button id="btn-demarrer" class="btn btn-principal" disabled>Démarrer l'évaluation surveillée</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================== ÉCRAN DE TEST ================== -->
+  <div id="ecran-test" class="ecran">
+    <div class="barre-surveillance" role="status" aria-live="polite">
+      <div class="surv-section">
+        <span id="pastille-surveillance" class="pastille" title="Surveillance active"></span>
+        <span id="txt-surveillance">Surveillance active</span>
+      </div>
+      <div class="surv-section" style="justify-content:center">
+        <span>Session #<span id="id-session"></span></span>
+      </div>
+      <div class="surv-section">
+        <span>Incidents :</span>
+        <span class="compteur-violations" aria-label="Compteur d'incidents">
+          <span class="point-v" data-v="1"></span>
+          <span class="point-v" data-v="2"></span>
+          <span class="point-v" data-v="3"></span>
+        </span>
+      </div>
+      <div class="temps" id="chrono" aria-live="polite">40:00</div>
+    </div>
+
+    <div class="conteneur">
+      <div class="entete-test">
+        <h1>Test de présélection — Agent(e) administratif(ve)</h1>
+        <div class="meta">
+          <span>Candidat : <strong id="aff-candidat">-</strong></span>
+          <span>Démarré à : <strong id="aff-debut">-</strong></span>
+          <span>Seuil de réussite indicatif : <strong>65 %</strong></span>
+        </div>
+      </div>
+
+      <div class="barre-progression">
+        <div class="ligne-progres">
+          <span>Parcours des sections</span>
+          <span id="txt-progression">Étape 1 / 3 — Français</span>
+        </div>
+        <div class="voie"><div id="jauge-progression" class="jauge"></div></div>
+      </div>
+
+      <!-- Stepper d'étapes -->
+      <div class="etape-indicateur" role="navigation" aria-label="Étapes du test">
+        <div class="etape-pas actif" data-etape="francais" id="pas-francais">
+          <span class="etape-puce">1</span>
+          <span class="etape-libelle">Français</span>
+        </div>
+        <span class="etape-fleche" aria-hidden="true">→</span>
+        <div class="etape-pas" data-etape="word" id="pas-word">
+          <span class="etape-puce">2</span>
+          <span class="etape-libelle">Word</span>
+        </div>
+        <span class="etape-fleche" aria-hidden="true">→</span>
+        <div class="etape-pas" data-etape="excel" id="pas-excel">
+          <span class="etape-puce">3</span>
+          <span class="etape-libelle">Excel</span>
+        </div>
+      </div>
+
+      <!-- Section 2 — Word -->
+      <section class="section section-word" id="section-word">
+        <header class="section-entete">
+          <div class="gauche">
+            <h2>Section 2 · Microsoft Word — environnement Windows virtualisé</h2>
+            <p class="lead">5 tâches à exécuter directement dans l'éditeur. Chaque tâche vaut 100 % si réussie, sinon 0 %.</p>
+          </div>
+          <div class="droite">
+            <span>Temps cible :</span>
+            <span class="chip-temps" id="chip-temps-word">15:00</span>
+          </div>
+        </header>
+        <div class="onboarding">
+          <strong>Comment répondre :</strong>
+          <ul>
+            <li>Cliquez sur une tâche à droite pour la <em>surligner dynamiquement</em> dans le document.</li>
+            <li>Utilisez le ruban (boutons G / I / S / centrer / listes / etc.) pour accomplir les tâches.</li>
+            <li>Besoin d'aide ? Cliquez sur le bouton <strong>« Indice »</strong> de chaque tâche.</li>
+            <li>La notation est binaire : <strong>tâche réussie = 100 %</strong>, <strong>tâche non réussie = 0 %</strong>.</li>
+          </ul>
+        </div>
+        <div class="simulateur">
+          <div class="zone-app">
+            <!-- Barre de titre Word -->
+            <div class="barre-titre-office">
+              <div class="qat">
+                <button class="qat-btn" title="Word" style="background:var(--office-word);color:#fff;font-weight:900;border-radius:3px">W</button>
+                <button class="qat-btn" title="Enregistrer">💾</button>
+                <button class="qat-btn" title="Annuler">↶</button>
+                <button class="qat-btn" title="Rétablir">↷</button>
+              </div>
+              <div class="titre-doc">Document1 - Word</div>
+              <div class="controles-fenetre">
+                <button class="ctrl-fen" title="Réduire">—</button>
+                <button class="ctrl-fen" title="Agrandir">▢</button>
+                <button class="ctrl-fen fermer" title="Fermer">✕</button>
+              </div>
+            </div>
+            <!-- Onglets ruban -->
+            <div class="ruban-onglets">
+              <span class="onglet fichier">Fichier</span>
+              <span class="onglet actif">Accueil</span>
+              <span class="onglet">Insertion</span>
+              <span class="onglet">Conception</span>
+              <span class="onglet">Mise en page</span>
+              <span class="onglet">Références</span>
+              <span class="onglet">Publipostage</span>
+              <span class="onglet">Révision</span>
+              <span class="onglet">Affichage</span>
+              <span class="onglet">Aide</span>
+            </div>
+            <!-- Ruban Accueil -->
+            <div class="ruban" id="ruban-word">
+              <div class="ruban-groupe">
+                <div class="ruban-groupe-contenu">
+                  <div class="mini-boutons">
+                    <button class="rbn-btn" title="Couper">✂</button>
+                    <button class="rbn-btn" title="Copier">📋</button>
+                    <button class="rbn-btn" title="Reproduire la mise en forme">🖌</button>
+                  </div>
+                  <button class="rbn-btn large" title="Coller">
+                    <span class="icone-large">📎</span>
+                    <span class="etiquette">Coller</span>
+                  </button>
+                </div>
+                <div class="ruban-groupe-titre">Presse-papiers</div>
+              </div>
+              <div class="ruban-groupe">
+                <div class="ruban-groupe-contenu" style="flex-direction:column;gap:3px;align-items:stretch">
+                  <div style="display:flex;gap:3px;align-items:center">
+                    <select class="rbn-select long" id="police-word" aria-label="Police">
+                      <option>Calibri</option>
+                      <option>Arial</option>
+                      <option>Times New Roman</option>
+                      <option>Georgia</option>
+                      <option>Verdana</option>
+                    </select>
+                    <select class="rbn-select court" id="taille-word" aria-label="Taille">
+                      <option>8</option><option>9</option><option>10</option>
+                      <option selected>11</option><option>12</option><option>14</option>
+                      <option>16</option><option>18</option><option>20</option><option>24</option><option>28</option>
+                    </select>
+                    <button class="rbn-btn" title="Agrandir la police">A⁺</button>
+                    <button class="rbn-btn" title="Réduire la police">A⁻</button>
+                  </div>
+                  <div style="display:flex;gap:3px;align-items:center">
+                    <button class="rbn-btn" data-commande="bold" title="Gras (Ctrl+B)" style="font-weight:900;font-family:Georgia,serif">G</button>
+                    <button class="rbn-btn" data-commande="italic" title="Italique (Ctrl+I)" style="font-style:italic;font-family:Georgia,serif">I</button>
+                    <button class="rbn-btn" data-commande="underline" title="Souligné (Ctrl+U)" style="text-decoration:underline;font-family:Georgia,serif">S</button>
+                    <button class="rbn-btn" title="Barré">abc̶</button>
+                    <button class="rbn-btn" title="Exposant">x²</button>
+                    <button class="rbn-btn" title="Indice">x₂</button>
+                    <button class="rbn-btn" title="Couleur du surlignage" style="background:#fff176">ab</button>
+                    <button class="rbn-btn" title="Couleur de police" style="color:#c00">A</button>
+                  </div>
+                </div>
+                <div class="ruban-groupe-titre">Police</div>
+              </div>
+              <div class="ruban-groupe">
+                <div class="ruban-groupe-contenu" style="flex-direction:column;gap:3px;align-items:stretch">
+                  <div style="display:flex;gap:3px;align-items:center">
+                    <button class="rbn-btn" data-commande="insertUnorderedList" title="Liste à puces">• ≣</button>
+                    <button class="rbn-btn" data-commande="insertOrderedList" title="Liste numérotée">1. ≣</button>
+                    <button class="rbn-btn" title="Liste à plusieurs niveaux">⌃≣</button>
+                    <button class="rbn-btn" data-commande="outdent" title="Diminuer le retrait">⇤</button>
+                    <button class="rbn-btn" data-commande="indent" title="Augmenter le retrait">⇥</button>
+                  </div>
+                  <div style="display:flex;gap:3px;align-items:center">
+                    <button class="rbn-btn" data-commande="justifyLeft" title="Aligner à gauche (Ctrl+L)">≡</button>
+                    <button class="rbn-btn" data-commande="justifyCenter" title="Centrer (Ctrl+E)">≡</button>
+                    <button class="rbn-btn" data-commande="justifyRight" title="Aligner à droite (Ctrl+R)">≡</button>
+                    <button class="rbn-btn" data-commande="justifyFull" title="Justifier">☰</button>
+                    <button class="rbn-btn" title="Interligne">↕</button>
+                    <button class="rbn-btn" title="Trame de fond" style="background:#eee">▦</button>
+                    <button class="rbn-btn" title="Bordures">▢</button>
+                  </div>
+                </div>
+                <div class="ruban-groupe-titre">Paragraphe</div>
+              </div>
+              <div class="ruban-groupe">
+                <div class="ruban-groupe-contenu">
+                  <div class="style-galerie">
+                    <button class="style-item" data-style="p" title="Normal">Normal</button>
+                    <button class="style-item h1" data-style="h1" title="Titre 1">Titre 1</button>
+                    <button class="style-item h2" data-style="h2" title="Titre 2">Titre 2</button>
+                    <select class="rbn-select long" id="selecteur-style-word" aria-label="Styles" style="display:none">
+                      <option value="p">Normal</option>
+                      <option value="h1">Titre 1</option>
+                      <option value="h2">Titre 2</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="ruban-groupe-titre">Styles</div>
+              </div>
+              <div class="ruban-groupe">
+                <div class="ruban-groupe-contenu">
+                  <button class="rbn-btn large" id="btn-inserer-tableau" title="Insérer un tableau">
+                    <span class="icone-large">⌗</span>
+                    <span class="etiquette">Tableau</span>
+                  </button>
+                </div>
+                <div class="ruban-groupe-titre">Insertion rapide</div>
+              </div>
+            </div>
+            <!-- Règle et page -->
+            <div class="regle-word"></div>
+            <div class="zone-page-word">
+              <div id="editeur-word" class="page-word" contenteditable="true" spellcheck="false" aria-label="Éditeur Word simulé"></div>
+            </div>
+            <!-- Barre de statut Word -->
+            <div class="statut-word">
+              <div class="gauche-st">
+                <span>Page 1 sur 1</span>
+                <span id="mots-word">0 mots</span>
+                <span>Français (Canada)</span>
+              </div>
+              <div class="droite-st">
+                <span>🔍 100 %</span>
+              </div>
+            </div>
+          </div>
+          <div class="panneau-taches" id="taches-word">
+            <h3>Tâches à accomplir</h3>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1 — Français -->
+      <section class="section section-francais" id="section-francais">
+        <header class="section-entete">
+          <div class="gauche">
+            <h2>Section 1 · Français — compétences linguistiques</h2>
+            <p class="lead">10 questions à choix multiples. Sélectionnez une seule bonne réponse par question. Chaque bonne réponse vaut 100 %.</p>
+          </div>
+          <div class="droite">
+            <span>Temps cible :</span>
+            <span class="chip-temps" id="chip-temps-francais">10:00</span>
+          </div>
+        </header>
+        <div class="onboarding">
+          <strong>Consignes :</strong> Chaque question évalue une compétence linguistique essentielle au travail administratif au Québec : orthographe, grammaire, conjugaison, accord des participes passés, anglicismes à éviter, vocabulaire professionnel et formules de politesse. Vous pouvez changer votre réponse à tout moment avant la soumission finale. Un bouton <strong>« Indice »</strong> est disponible pour chaque question.
+        </div>
+        <div class="francais-intro">
+          <div>Sélectionnez votre réponse en cliquant sur l'énoncé. La couleur indique immédiatement si votre choix est bon (vert) ou à revoir (rouge).</div>
+          <div class="progres-francais" id="progres-francais">0 / 10 réussies</div>
+        </div>
+        <div class="zone-francais" id="zone-francais"></div>
+      </section>
+
+      <!-- Section 3 — Excel -->
+      <section class="section section-excel" id="section-excel">
+        <header class="section-entete">
+          <div class="gauche">
+            <h2>Section 3 · Microsoft Excel — environnement Windows virtualisé</h2>
+            <p class="lead">5 tâches à réaliser. Tapez vos formules précédées de <code>=</code> dans la barre de formule. Chaque tâche vaut 100 % si réussie, sinon 0 %.</p>
+          </div>
+          <div class="droite">
+            <span>Temps cible :</span>
+            <span class="chip-temps" id="chip-temps-excel">15:00</span>
+          </div>
+        </header>
+        <div class="onboarding">
+          <strong>Fonctions disponibles :</strong> <code>SOMME</code>, <code>MOYENNE</code>, <code>SI</code>, <code>RECHERCHEV</code>, <code>NB.SI</code>, <code>MAX</code>, <code>MIN</code>. Utilisez le point-virgule <code>;</code> comme séparateur d'arguments (convention québécoise).<br>
+          <strong>Saisie d'une formule :</strong> tapez <code>=</code> dans la barre de formule, puis <em>cliquez ou glissez</em> sur les cellules pour ajouter automatiquement leurs références (ex. <code>=SOMME(</code> + clic sur C2 et glisser jusqu'à C7 → <code>=SOMME(C2:C7)</code>). Appuyez sur <kbd>Entrée</kbd> pour valider.<br>
+          <strong>Sélection de plusieurs cellules :</strong> cliquez et glissez pour sélectionner une plage, ou maintenez la touche <kbd>Shift</kbd> et cliquez pour étendre la sélection. La barre d'état en bas affiche la <em>Moyenne</em>, le <em>Nombre</em> et la <em>Somme</em>. Notation binaire : tâche réussie = 100 %, sinon 0 %.
+        </div>
+        <div class="simulateur">
+          <div class="zone-app">
+            <!-- Barre de titre Excel -->
+            <div class="barre-titre-office">
+              <div class="qat">
+                <button class="qat-btn" title="Excel" style="background:var(--office-excel);color:#fff;font-weight:900;border-radius:3px">X</button>
+                <button class="qat-btn" title="Enregistrer">💾</button>
+                <button class="qat-btn" title="Annuler">↶</button>
+                <button class="qat-btn" title="Rétablir">↷</button>
+              </div>
+              <div class="titre-doc">Classeur1 - Excel</div>
+              <div class="controles-fenetre">
+                <button class="ctrl-fen" title="Réduire">—</button>
+                <button class="ctrl-fen" title="Agrandir">▢</button>
+                <button class="ctrl-fen fermer" title="Fermer">✕</button>
+              </div>
+            </div>
+            <!-- Onglets ruban -->
+            <div class="ruban-onglets">
+              <span class="onglet fichier">Fichier</span>
+              <span class="onglet actif">Accueil</span>
+              <span class="onglet">Insertion</span>
+              <span class="onglet">Mise en page</span>
+              <span class="onglet">Formules</span>
+              <span class="onglet">Données</span>
+              <span class="onglet">Révision</span>
+              <span class="onglet">Affichage</span>
+              <span class="onglet">Aide</span>
+            </div>
+            <!-- Ruban Accueil -->
+            <div class="ruban" id="ruban-excel">
+              <div class="ruban-groupe">
+                <div class="ruban-groupe-contenu">
+                  <div class="mini-boutons">
+                    <button class="rbn-btn" title="Couper">✂</button>
+                    <button class="rbn-btn" title="Copier">📋</button>
+                    <button class="rbn-btn" title="Reproduire la mise en forme">🖌</button>
+                  </div>
+                  <button class="rbn-btn large" title="Coller">
+                    <span class="icone-large">📎</span>
+                    <span class="etiquette">Coller</span>
+                  </button>
+                </div>
+                <div class="ruban-groupe-titre">Presse-papiers</div>
+              </div>
+              <div class="ruban-groupe">
+                <div class="ruban-groupe-contenu" style="flex-direction:column;gap:3px;align-items:stretch">
+                  <div style="display:flex;gap:3px;align-items:center">
+                    <select class="rbn-select long" aria-label="Police">
+                      <option>Calibri</option>
+                      <option>Arial</option>
+                      <option>Times New Roman</option>
+                    </select>
+                    <select class="rbn-select court" aria-label="Taille">
+                      <option>8</option><option>9</option><option>10</option>
+                      <option selected>11</option><option>12</option><option>14</option><option>16</option>
+                    </select>
+                  </div>
+                  <div style="display:flex;gap:3px;align-items:center">
+                    <button class="rbn-btn" title="Gras (Ctrl+B)" style="font-weight:900;font-family:Georgia,serif">G</button>
+                    <button class="rbn-btn" title="Italique (Ctrl+I)" style="font-style:italic;font-family:Georgia,serif">I</button>
+                    <button class="rbn-btn" title="Souligné (Ctrl+U)" style="text-decoration:underline;font-family:Georgia,serif">S</button>
+                    <button class="rbn-btn" title="Bordures">▦</button>
+                    <button class="rbn-btn" title="Couleur de remplissage" style="background:#fff176">🎨</button>
+                    <button class="rbn-btn" title="Couleur de police" style="color:#c00">A</button>
+                  </div>
+                </div>
+                <div class="ruban-groupe-titre">Police</div>
+              </div>
+              <div class="ruban-groupe">
+                <div class="ruban-groupe-contenu" style="flex-direction:column;gap:3px;align-items:stretch">
+                  <div style="display:flex;gap:3px;align-items:center">
+                    <button class="rbn-btn" title="Aligner en haut">⬆</button>
+                    <button class="rbn-btn" title="Aligner au milieu">⬌</button>
+                    <button class="rbn-btn" title="Aligner en bas">⬇</button>
+                    <button class="rbn-btn" title="Orientation">⟲</button>
+                  </div>
+                  <div style="display:flex;gap:3px;align-items:center">
+                    <button class="rbn-btn" title="Aligner à gauche">≡</button>
+                    <button class="rbn-btn" title="Centrer">≡</button>
+                    <button class="rbn-btn" title="Aligner à droite">≡</button>
+                    <button class="rbn-btn" title="Diminuer le retrait">⇤</button>
+                    <button class="rbn-btn" title="Augmenter le retrait">⇥</button>
+                    <button class="rbn-btn" title="Renvoyer à la ligne">↵</button>
+                    <button class="rbn-btn" title="Fusionner et centrer">⇔</button>
+                  </div>
+                </div>
+                <div class="ruban-groupe-titre">Alignement</div>
+              </div>
+              <div class="ruban-groupe">
+                <div class="ruban-groupe-contenu" style="flex-direction:column;gap:3px;align-items:stretch">
+                  <select class="rbn-select long" aria-label="Format de nombre">
+                    <option>Standard</option>
+                    <option>Nombre</option>
+                    <option>Monétaire</option>
+                    <option>Pourcentage</option>
+                    <option>Date</option>
+                  </select>
+                  <div style="display:flex;gap:3px;align-items:center">
+                    <button class="rbn-btn" title="Format monétaire">$</button>
+                    <button class="rbn-btn" title="Style pourcentage">%</button>
+                    <button class="rbn-btn" title="Style milliers">000</button>
+                    <button class="rbn-btn" title="Ajouter décimale">,00</button>
+                    <button class="rbn-btn" title="Retirer décimale">,0</button>
+                  </div>
+                </div>
+                <div class="ruban-groupe-titre">Nombre</div>
+              </div>
+              <div class="ruban-groupe">
+                <div class="ruban-groupe-contenu">
+                  <div class="mini-boutons">
+                    <button class="rbn-btn" title="Mise en forme conditionnelle">⌕</button>
+                    <button class="rbn-btn" title="Mettre sous forme de tableau">▦</button>
+                    <button class="rbn-btn" title="Styles de cellules">📐</button>
+                  </div>
+                </div>
+                <div class="ruban-groupe-titre">Styles</div>
+              </div>
+              <div class="ruban-groupe">
+                <div class="ruban-groupe-contenu">
+                  <div class="mini-boutons">
+                    <button class="rbn-btn" title="Insérer">↴ Insérer</button>
+                    <button class="rbn-btn" title="Supprimer">✂ Supprimer</button>
+                    <button class="rbn-btn" title="Format">⚙ Format</button>
+                  </div>
+                </div>
+                <div class="ruban-groupe-titre">Cellules</div>
+              </div>
+              <div class="ruban-groupe">
+                <div class="ruban-groupe-contenu">
+                  <button class="rbn-btn large" id="btn-somme-auto" title="Somme automatique de la plage au-dessus">
+                    <span class="icone-large">Σ</span>
+                    <span class="etiquette">Somme auto</span>
+                  </button>
+                </div>
+                <div class="ruban-groupe-titre">Édition</div>
+              </div>
+            </div>
+            <!-- Barre nom + formule -->
+            <div class="barre-nom-formule">
+              <div class="zone-nom">
+                <span id="ref-cellule-active">A1</span>
+                <span class="fleche">▾</span>
+              </div>
+              <span class="btn-fx">ƒx</span>
+              <input type="text" class="input-formule" id="input-formule" placeholder="Saisir une valeur ou une formule (ex. =SOMME(A1:A5))" aria-label="Barre de formule" />
+            </div>
+            <div class="grille-excel" id="grille-excel"></div>
+            <!-- Onglets feuilles -->
+            <div class="onglets-feuilles">
+              <div class="fleches-feuilles">
+                <button title="Première feuille">⟪</button>
+                <button title="Feuille précédente">‹</button>
+                <button title="Feuille suivante">›</button>
+                <button title="Dernière feuille">⟫</button>
+              </div>
+              <button class="onglet-feuille actif">Feuil1</button>
+              <button class="onglet-feuille">Feuil2</button>
+              <button class="onglet-feuille">Feuil3</button>
+              <button class="onglet-feuille ajouter" title="Nouvelle feuille">+</button>
+            </div>
+            <!-- Barre de statut Excel -->
+            <div class="statut-excel">
+              <div class="gauche-st">
+                <span>Prêt</span>
+              </div>
+              <div class="droite-st">
+                <span id="resume-excel">Moyenne : —   Nb : 0   Somme : —</span>
+                <span>🔍 100 %</span>
+              </div>
+            </div>
+          </div>
+          <div class="panneau-taches" id="taches-excel">
+            <h3>Tâches à accomplir</h3>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="actions-pied">
+      <div class="gauche-pied">
+        <button id="btn-reset" class="btn btn-secondaire">Abandonner</button>
+      </div>
+      <div class="droite-pied">
+        <button id="btn-prec-section" class="btn btn-precedent" style="display:none">← Précédent</button>
+        <button id="btn-suiv-section" class="btn btn-suivant">Suivant — Section Word →</button>
+        <button id="btn-soumettre" class="btn btn-principal" style="display:none">Soumettre l'évaluation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================== ÉCRAN RÉSULTATS ================== -->
+  <div id="ecran-resultats" class="ecran">
+    <div class="conteneur">
+      <div id="bloc-score-principal" class="bloc-score-principal">
+        <div class="cercle-score" id="cercle-score"><span id="pct-global">0 %</span></div>
+        <div class="info-score">
+          <h2 id="titre-resultat">Évaluation terminée</h2>
+          <div class="verdict" id="verdict-global"></div>
+          <div class="complement" id="complement-global"></div>
+        </div>
+      </div>
+
+      <div class="grille-sections" id="grille-sections"></div>
+
+      <div class="bloc-benchmark" id="bloc-benchmark">
+        <h2>Positionnement vs bassin de référence</h2>
+        <div class="source">Benchmark illustratif — bassin simulé de candidats agent administratif (médiane, percentiles P25 et P75).</div>
+        <div id="benchmarks"></div>
+        <div class="bm-legende">
+          <span class="leg-bas">Zone « à renforcer » (sous P25)</span>
+          <span class="leg-mid">Zone médiane (P25 – P75)</span>
+          <span class="leg-haut">Zone « solide » (au-dessus de P75)</span>
+          <span class="leg-cand">Votre position</span>
+        </div>
+      </div>
+
+      <div class="bloc-integrite">
+        <h2>Rapport d'intégrité</h2>
+        <div id="integrite-sommaire" class="integrite-sommaire valide">
+          <div class="icone-verdict" id="icone-verdict">✓</div>
+          <div id="texte-integrite"></div>
+        </div>
+        <div id="liste-incidents-conteneur"></div>
+      </div>
+
+      <div class="bloc-integrite">
+        <h2>Correction détaillée</h2>
+        <div id="corrections"></div>
+      </div>
+
+      <div style="text-align:right">
+        <button id="btn-recommencer" class="btn btn-secondaire">Recommencer l'évaluation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================== MODALES ================== -->
+  <div id="voile-avertissement" class="voile" role="alertdialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-entete">
+        <span class="icone">!</span>
+        <span id="titre-avertissement">Incident de surveillance détecté</span>
+      </div>
+      <div class="modal-corps">
+        <p id="texte-avertissement"></p>
+        <div class="compte-strikes" id="compte-strikes"></div>
+        <div class="pause-note">⏸ Le chronomètre est <strong>suspendu</strong> pendant cette alerte.</div>
+      </div>
+      <div class="modal-pied">
+        <button id="btn-continuer-avert" class="btn btn-principal">J'ai compris, reprendre l'évaluation</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="voile-session" class="voile" role="alertdialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-entete">
+        <span class="icone">✗</span>
+        <span>Session simultanée détectée</span>
+      </div>
+      <div class="modal-corps">
+        <p>La plateforme vient de détecter qu'une autre session de ce même test est <strong>active sur un autre onglet ou un autre appareil</strong>. Pour préserver l'intégrité de l'évaluation, une seule session est autorisée par candidat.</p>
+        <p>Cette session a été <strong>verrouillée</strong>. Fermez l'autre session, puis rechargez la page pour reprendre.</p>
+      </div>
+      <div class="modal-pied">
+        <button id="btn-fermer-session" class="btn btn-danger">Fermer la session</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="voile-fin-incidents" class="voile" role="alertdialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-entete">
+        <span class="icone">✗</span>
+        <span>Soumission automatique — trop d'incidents</span>
+      </div>
+      <div class="modal-corps">
+        <p>Le seuil de <strong>3 incidents de surveillance</strong> a été atteint. Conformément à l'entente acceptée au démarrage, le test est soumis automatiquement et le journal d'incidents sera joint au rapport transmis au recruteur.</p>
+      </div>
+      <div class="modal-pied">
+        <button id="btn-voir-resultats" class="btn btn-principal">Voir mes résultats</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="voile-tableau" class="voile" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-entete info">
+        <span class="icone">⌗</span>
+        <span>Insérer un tableau</span>
+      </div>
+      <div class="modal-corps">
+        <p>Choisissez les dimensions du tableau à insérer à l'emplacement du curseur.</p>
+        <div class="champ-dialogue">
+          <label for="nb-lignes-tbl">Nombre de lignes (en-tête incluse)</label>
+          <input type="number" id="nb-lignes-tbl" min="2" max="10" value="3" />
+        </div>
+        <div class="champ-dialogue">
+          <label for="nb-col-tbl">Nombre de colonnes</label>
+          <input type="number" id="nb-col-tbl" min="2" max="8" value="3" />
+        </div>
+      </div>
+      <div class="modal-pied">
+        <button id="btn-tableau-annuler" class="btn btn-secondaire">Annuler</button>
+        <button id="btn-tableau-inserer" class="btn btn-principal">Insérer</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    /* ==========================================================
+       DONNÉES — Tâches Word/Excel (notation binaire 0 % / 100 %)
+       ========================================================== */
+
+    // Tâches Word
+    const TACHES_WORD = [
+      {
+        id:"W1",
+        titre:"Tâche 1 — Appliquer un style de titre",
+        description:"Placez le curseur dans la ligne « Rapport mensuel — Secrétariat médical » puis appliquez le style Titre 1.",
+        cibleSelector:"[data-cible='titre-principal']",
+        indice:"Cliquez dans la ligne « Rapport mensuel — Secrétariat médical », puis cliquez sur le bouton <strong>Titre 1</strong> dans le groupe « Styles » du ruban Accueil. Le style transforme un simple paragraphe en titre structuré (sémantique conservée, utile pour la table des matières).",
+        verifier:(edit)=>{
+          const h1 = edit.querySelector("h1");
+          if (!h1) return { ok:false };
+          return { ok: /rapport mensuel/i.test(h1.textContent) };
+        }
+      },
+      {
+        id:"W2",
+        titre:"Tâche 2 — Mettre un mot en gras",
+        description:"Sélectionnez le mot « URGENT » dans le corps du document et mettez-le en gras.",
+        cibleSelector:"[data-cible='mot-urgent']",
+        indice:"Double-cliquez sur le mot <strong>URGENT</strong> pour le sélectionner, puis cliquez sur le bouton <strong>G</strong> (Gras) dans le groupe « Police » du ruban Accueil. Vous pouvez aussi utiliser le raccourci <strong>Ctrl + B</strong>.",
+        verifier:(edit)=>{
+          const nodes = edit.querySelectorAll("b, strong");
+          return { ok: Array.from(nodes).some(n=>/URGENT/i.test(n.textContent)) };
+        }
+      },
+      {
+        id:"W3",
+        titre:"Tâche 3 — Centrer un paragraphe",
+        description:"Centrez le paragraphe commençant par « Pour toute question ».",
+        cibleSelector:"[data-cible='paragraphe-contact']",
+        indice:"Cliquez dans le paragraphe « Pour toute question… » (vous n'avez pas besoin de le sélectionner entièrement), puis cliquez sur le bouton <strong>Centrer</strong> dans le groupe « Paragraphe » du ruban. Raccourci équivalent : <strong>Ctrl + E</strong>.",
+        verifier:(edit)=>{
+          const paras = Array.from(edit.querySelectorAll("p,div"));
+          return { ok: paras.some(p=>/pour toute question/i.test(p.textContent) && p.style.textAlign==="center") };
+        }
+      },
+      {
+        id:"W4",
+        titre:"Tâche 4 — Créer une liste à puces",
+        description:"Transformez les trois lignes sous « Documents à apporter » en liste à puces.",
+        cibleSelector:"[data-cible='liste-docs']",
+        indice:"Sélectionnez les <strong>trois lignes</strong> sous « Documents à apporter : » (cliquez au début de la première ligne et glissez jusqu'à la fin de la troisième). Cliquez ensuite sur le bouton <strong>Liste à puces</strong> (icône « • ≣ ») dans le groupe « Paragraphe ».",
+        verifier:(edit)=>{
+          const uls = edit.querySelectorAll("ul");
+          return { ok: Array.from(uls).some(ul=>ul.children.length >= 3) };
+        }
+      },
+      {
+        id:"W5",
+        titre:"Tâche 5 — Insérer un tableau 3 × 3",
+        description:"À la fin du document, insérez un tableau de 3 lignes (incluant l'en-tête) et 3 colonnes.",
+        cibleSelector:"[data-cible='zone-tableau']",
+        indice:"Cliquez à la fin du document (sous « Tableau des prochains rendez-vous : »). Cliquez ensuite sur le bouton <strong>Tableau</strong> du ruban. Dans la boîte de dialogue, saisissez <strong>3 lignes</strong> et <strong>3 colonnes</strong>, puis cliquez sur « Insérer ».",
+        verifier:(edit)=>{
+          const tbls = edit.querySelectorAll("table.tbl-word");
+          return { ok: Array.from(tbls).some(t=>{
+            const lignes = t.querySelectorAll("tr").length;
+            const colonnes = t.querySelector("tr") ? t.querySelector("tr").children.length : 0;
+            return lignes === 3 && colonnes === 3;
+          }) };
+        }
+      }
+    ];
+
+    // Questions Français
+    const TACHES_FRANCAIS = [
+      {
+        id:"F1",
+        question:"Dans la phrase suivante, quelle forme convient ?<br><em>« Les factures que j'ai ___ hier matin ont été payées. »</em>",
+        choix:[
+          { id:"a", texte:"envoyé" },
+          { id:"b", texte:"envoyés" },
+          { id:"c", texte:"envoyée" },
+          { id:"d", texte:"envoyées" }
+        ],
+        bonneReponse:"d",
+        indice:"Avec l'auxiliaire <strong>avoir</strong>, le participe passé s'accorde avec le <strong>complément d'objet direct (COD)</strong> s'il est placé <strong>avant</strong> le verbe. Ici, le COD <em>« les factures »</em> (féminin pluriel) précède le verbe."
+      },
+      {
+        id:"F2",
+        question:"Quelle est l'orthographe correcte ?",
+        choix:[
+          { id:"a", texte:"Cauchemard" },
+          { id:"b", texte:"Cauchemar" },
+          { id:"c", texte:"Cochemar" },
+          { id:"d", texte:"Kauchemar" }
+        ],
+        bonneReponse:"b",
+        indice:"Le mot s'écrit <strong>cauchemar</strong> (sans « d » final), même si on entend parfois « d » à l'oral. Racine : <em>cauquemaire</em> (ancien français)."
+      },
+      {
+        id:"F3",
+        question:"Choisissez l'accord du verbe :<br><em>« La plupart des employés ___ en télétravail le vendredi. »</em>",
+        choix:[
+          { id:"a", texte:"est" },
+          { id:"b", texte:"sont" },
+          { id:"c", texte:"était" },
+          { id:"d", texte:"a été" }
+        ],
+        bonneReponse:"b",
+        indice:"Avec <strong>« la plupart des… »</strong> suivi d'un nom au pluriel, le verbe se met au <strong>pluriel</strong>. Le noyau du sujet est ici <em>« des employés »</em>."
+      },
+      {
+        id:"F4",
+        question:"Quel terme est correct en français québécois professionnel ?<br><em>« Il faudra ___ la réunion prévue demain. »</em>",
+        choix:[
+          { id:"a", texte:"canceller" },
+          { id:"b", texte:"canceler" },
+          { id:"c", texte:"annuler" },
+          { id:"d", texte:"checker" }
+        ],
+        bonneReponse:"c",
+        indice:"<strong>« Canceller »</strong> est un anglicisme (de <em>to cancel</em>) à éviter dans un contexte administratif québécois. Le terme correct est <strong>annuler</strong>."
+      },
+      {
+        id:"F5",
+        question:"Conjuguez correctement :<br><em>« Je vous ___ ci-joint le procès-verbal de la dernière réunion. »</em>",
+        choix:[
+          { id:"a", texte:"transmet" },
+          { id:"b", texte:"transmets" },
+          { id:"c", texte:"transmettre" },
+          { id:"d", texte:"transmis" }
+        ],
+        bonneReponse:"b",
+        indice:"À la <strong>1ère personne du singulier</strong> du présent de l'indicatif, les verbes en <em>-ettre</em> prennent un <strong>-s</strong> final : <em>je transmets, je mets, je permets</em>."
+      },
+      {
+        id:"F6",
+        question:"Quelle formule convient pour clore une lettre officielle adressée à un client ?",
+        choix:[
+          { id:"a", texte:"À bientôt !" },
+          { id:"b", texte:"Bye bye." },
+          { id:"c", texte:"Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées." },
+          { id:"d", texte:"Merci d'avance, bonne journée !" }
+        ],
+        bonneReponse:"c",
+        indice:"Dans une correspondance <strong>officielle</strong> (lettre à un client, à un supérieur, à une institution), on utilise une formule de politesse complète du type <em>« Veuillez agréer… l'expression de mes salutations distinguées »</em>. Les autres formules sont trop familières."
+      },
+      {
+        id:"F7",
+        question:"Quel est le pluriel correct de <strong>« procès-verbal »</strong> ?",
+        choix:[
+          { id:"a", texte:"procès-verbals" },
+          { id:"b", texte:"procès-verbales" },
+          { id:"c", texte:"procès-verbaux" },
+          { id:"d", texte:"procèses-verbaux" }
+        ],
+        bonneReponse:"c",
+        indice:"Dans un nom composé nom + adjectif, <strong>les deux éléments s'accordent</strong>. Ici, <em>procès</em> est déjà invariable (terminé par -s) et <em>verbal</em> fait au pluriel <strong>verbaux</strong>."
+      },
+      {
+        id:"F8",
+        question:"Quel est le genre du nom <strong>« courriel »</strong> ?",
+        choix:[
+          { id:"a", texte:"féminin" },
+          { id:"b", texte:"masculin" },
+          { id:"c", texte:"épicène (les deux)" },
+          { id:"d", texte:"neutre" }
+        ],
+        bonneReponse:"b",
+        indice:"<strong>Courriel</strong> (mot-valise : <em>courrier électronique</em>) est un nom <strong>masculin</strong>. On dit donc <em>« un courriel »</em>, <em>« ce courriel »</em>, <em>« le dernier courriel »</em>."
+      },
+      {
+        id:"F9",
+        question:"Quelle est l'orthographe correcte ?",
+        choix:[
+          { id:"a", texte:"Dévellopement" },
+          { id:"b", texte:"Developement" },
+          { id:"c", texte:"Développement" },
+          { id:"d", texte:"Développemment" }
+        ],
+        bonneReponse:"c",
+        indice:"<strong>Développement</strong> prend <strong>deux « p »</strong> (<em>dévelo<u>pp</u>er</em>) et <strong>un seul « m »</strong>. Astuce : les suffixes en <em>-ement</em> ne doublent jamais le m."
+      },
+      {
+        id:"F10",
+        question:"Pour une lettre formelle à un supérieur hiérarchique, quelle formulation convient le mieux ?",
+        choix:[
+          { id:"a", texte:"J'aimerais te rencontrer pour jaser un peu." },
+          { id:"b", texte:"On se voit pour parler vite fait ?" },
+          { id:"c", texte:"Je souhaiterais solliciter un entretien afin d'aborder ce sujet." },
+          { id:"d", texte:"Je veux te voir, c'est urgent." }
+        ],
+        bonneReponse:"c",
+        indice:"Dans une communication <strong>formelle</strong>, on privilégie le <strong>vouvoiement</strong>, un vocabulaire soutenu (<em>solliciter, entretien, aborder</em>) et un ton neutre. Les formules familières (<em>jaser</em>, <em>on se voit</em>, tutoiement) sont à proscrire."
+      }
+    ];
+
+    // Tâches Excel
+    const TACHES_EXCEL = [
+      {
+        id:"E1",
+        titre:"Tâche 1 — Somme d'une plage",
+        description:"En C8, calculez la somme des rendez-vous de la colonne C2:C7.",
+        cellCible:"C8",
+        indice:"Cliquez sur la cellule <strong>C8</strong>, puis dans la barre de formule tapez : <code>=SOMME(C2:C7)</code> et appuyez sur <strong>Entrée</strong>. Vous pouvez aussi utiliser le bouton <strong>Σ Somme auto</strong> du ruban : il détecte automatiquement la plage à additionner.",
+        verifier:(sheet)=>{
+          const v = sheet.valeurCalculee("C8");
+          return { ok: typeof v === "number" && Math.abs(v - 147) < 0.001 };
+        }
+      },
+      {
+        id:"E2",
+        titre:"Tâche 2 — Condition logique (SI)",
+        description:"En D2, affichez « Objectif atteint » si C2 ≥ 25, sinon « À rattraper ».",
+        cellCible:"D2",
+        indice:"Cliquez sur <strong>D2</strong>. Tapez : <code>=SI(C2>=25;\"Objectif atteint\";\"À rattraper\")</code>. Les arguments sont séparés par des <strong>points-virgules</strong> (convention québécoise). N'oubliez pas les <strong>guillemets doubles</strong> autour du texte.",
+        verifier:(sheet)=>{
+          const v = (sheet.valeurCalculee("D2")||"").toString();
+          return { ok: v === "Objectif atteint" };
+        }
+      },
+      {
+        id:"E3",
+        titre:"Tâche 3 — Moyenne",
+        description:"En C9, calculez la moyenne des rendez-vous de la plage C2:C7.",
+        cellCible:"C9",
+        indice:"Cliquez sur <strong>C9</strong> et tapez : <code>=MOYENNE(C2:C7)</code>. La fonction <strong>MOYENNE</strong> calcule automatiquement la moyenne arithmétique des valeurs de la plage, ce qui est plus fiable que de diviser une somme par un nombre fixe.",
+        verifier:(sheet)=>{
+          const v = sheet.valeurCalculee("C9");
+          return { ok: typeof v === "number" && Math.abs(v - 24.5) < 0.01 };
+        }
+      },
+      {
+        id:"E4",
+        titre:"Tâche 4 — Recherche verticale (RECHERCHEV)",
+        description:"En G2, recherchez le nombre de rendez-vous de la clinique saisie en F2 (« Clinique B ») dans la plage A2:C7.",
+        cellCible:"G2",
+        indice:"Cliquez sur <strong>G2</strong>. Tapez : <code>=RECHERCHEV(F2;A2:C7;3;FAUX)</code>. Décomposition : <strong>F2</strong> = valeur à chercher, <strong>A2:C7</strong> = plage où chercher, <strong>3</strong> = numéro de la colonne à retourner (Rendez-vous), <strong>FAUX</strong> = correspondance exacte.",
+        verifier:(sheet)=>{
+          const v = sheet.valeurCalculee("G2");
+          return { ok: typeof v === "number" && Math.abs(v - 31) < 0.001 };
+        }
+      },
+      {
+        id:"E5",
+        titre:"Tâche 5 — Comptage conditionnel (NB.SI)",
+        description:"En G4, comptez le nombre de cliniques dont les rendez-vous (C2:C7) sont supérieurs ou égaux à 25.",
+        cellCible:"G4",
+        indice:"Cliquez sur <strong>G4</strong> et tapez : <code>=NB.SI(C2:C7;\">=25\")</code>. Le critère est placé entre <strong>guillemets</strong> parce qu'il contient un opérateur. <strong>NB.SI</strong> compte le nombre de cellules de la plage qui respectent la condition.",
+        verifier:(sheet)=>{
+          const v = sheet.valeurCalculee("G4");
+          return { ok: typeof v === "number" && Math.abs(v - 3) < 0.001 };
+        }
+      }
+    ];
+
+    /* ==========================================================
+       BENCHMARK SIMULÉ (bassin candidat agent administratif)
+       ========================================================== */
+    const BENCHMARK = {
+      word:     { nom:"Microsoft Word",   p25:0.40, mediane:0.60, p75:0.80 },
+      francais: { nom:"Français",         p25:0.50, mediane:0.70, p75:0.90 },
+      excel:    { nom:"Microsoft Excel",  p25:0.40, mediane:0.60, p75:0.80 },
+      global:   { nom:"Score global",     p25:0.45, mediane:0.65, p75:0.85 }
+    };
+
+    /* ==========================================================
+       ÉTAT APPLICATIF
+       ========================================================== */
+    const Etat = {
+      ecran:"accueil",
+      sectionActive:"francais",
+      candidat:{ nom:"", courriel:"", poste:"", identifiant:"" },
+      sessionId: generer("sess"),
+      debutIso:null,
+      tempsRestant: 40*60,
+      tempsSuspendu: false,
+      testSoumis:false,
+      chrono:null,
+      violations:[],
+      maxViolations:3,
+      tachesWord:{},
+      tachesFrancais:{},
+      tachesExcel:{},
+      indicesUtilises:{},
+      ignorerSurveillanceJusquA:0
+    };
+
+    const ORDRE_SECTIONS = ["francais","word","excel"];
+    const LIBELLES_SECTIONS = {
+      francais: { nom:"Français",         tachesCle:"tachesFrancais", tachesData:null },
+      word:     { nom:"Microsoft Word",   tachesCle:"tachesWord",     tachesData:null },
+      excel:    { nom:"Microsoft Excel",  tachesCle:"tachesExcel",    tachesData:null }
+    };
+
+    function generer(prefix){
+      return prefix + "-" + Math.random().toString(36).slice(2,8).toUpperCase();
+    }
+
+    const $ = (id)=>document.getElementById(id);
+    const $$ = (sel,root=document)=>Array.from(root.querySelectorAll(sel));
+
+    function changerEcran(nom){
+      $$(".ecran").forEach(e=>e.classList.remove("actif"));
+      $("ecran-"+nom).classList.add("actif");
+      Etat.ecran = nom;
+      window.scrollTo(0,0);
+    }
+
+    /* ==========================================================
+       NAVIGATION INTER-SECTIONS (Français → Word → Excel)
+       ========================================================== */
+    function afficherSection(nom){
+      if (!ORDRE_SECTIONS.includes(nom)) return;
+      if (Etat.sectionActive !== nom) {
+        Etat.ignorerSurveillanceJusquA = Date.now() + 3500;
+      }
+      Etat.sectionActive = nom;
+      $$(".section").forEach(s=>s.classList.remove("section-active"));
+      const sect = $("section-"+nom);
+      if (sect) sect.classList.add("section-active");
+      majStepper();
+      majBoutonsNavigation();
+      majProgression();
+      window.scrollTo({ top:0, behavior:"smooth" });
+    }
+
+    function majStepper(){
+      const idx = ORDRE_SECTIONS.indexOf(Etat.sectionActive);
+      ORDRE_SECTIONS.forEach((nom, i)=>{
+        const el = $("pas-"+nom);
+        if (!el) return;
+        el.classList.remove("actif","complete");
+        if (i < idx) el.classList.add("complete");
+        else if (i === idx) el.classList.add("actif");
+      });
+    }
+
+    function majBoutonsNavigation(){
+      const idx = ORDRE_SECTIONS.indexOf(Etat.sectionActive);
+      const btnPrec = $("btn-prec-section");
+      const btnSuiv = $("btn-suiv-section");
+      const btnSoum = $("btn-soumettre");
+      if (!btnPrec || !btnSuiv || !btnSoum) return;
+
+      btnPrec.style.display = idx > 0 ? "" : "none";
+      if (idx > 0){
+        const prev = ORDRE_SECTIONS[idx-1];
+        btnPrec.textContent = `← Précédent (${LIBELLES_SECTIONS[prev].nom})`;
+      }
+
+      const dernier = idx === ORDRE_SECTIONS.length - 1;
+      btnSuiv.style.display = dernier ? "none" : "";
+      btnSoum.style.display = dernier ? "" : "none";
+      if (!dernier){
+        const suiv = ORDRE_SECTIONS[idx+1];
+        btnSuiv.textContent = `Suivant — Section ${LIBELLES_SECTIONS[suiv].nom} →`;
+      }
+    }
+
+    function allerSectionSuivante(){
+      const idx = ORDRE_SECTIONS.indexOf(Etat.sectionActive);
+      if (idx < 0 || idx >= ORDRE_SECTIONS.length - 1) return;
+      afficherSection(ORDRE_SECTIONS[idx+1]);
+    }
+
+    function allerSectionPrecedente(){
+      const idx = ORDRE_SECTIONS.indexOf(Etat.sectionActive);
+      if (idx <= 0) return;
+      afficherSection(ORDRE_SECTIONS[idx-1]);
+    }
+
+    /* ==========================================================
+       SESSION — détection de sessions simultanées
+       ========================================================== */
+    const Session = {
+      canal:null, verrou:null,
+      init(){
+        if (typeof BroadcastChannel !== "undefined") {
+          this.canal = new BroadcastChannel("zmart-final-administratif");
+          this.canal.addEventListener("message", (e)=>this.surMessage(e.data));
+          this.canal.postMessage({ type:"demande-existence", de: Etat.sessionId });
+        }
+        try {
+          const brut = localStorage.getItem("eval_session_finale");
+          if (brut){
+            const s = JSON.parse(brut);
+            if (s && s.id && s.id !== Etat.sessionId && Date.now() - (s.horodatage||0) < 60_000){
+              this.bloquer();
+              return;
+            }
+          }
+          localStorage.setItem("eval_session_finale", JSON.stringify({ id: Etat.sessionId, horodatage: Date.now() }));
+          this.verrou = setInterval(()=>{
+            try { localStorage.setItem("eval_session_finale", JSON.stringify({ id: Etat.sessionId, horodatage: Date.now() })); } catch(err){}
+          }, 10_000);
+        } catch(err) {}
+      },
+      surMessage(msg){
+        if (!msg || msg.de === Etat.sessionId) return;
+        if (msg.type === "demande-existence") this.canal.postMessage({ type:"existe-deja", de: Etat.sessionId });
+        if (msg.type === "existe-deja") this.bloquer();
+      },
+      bloquer(){
+        Surveillance.enregistrer("session-simultanee", "Session simultanée détectée (autre onglet ou appareil).", true);
+        $("voile-session").classList.add("visible");
+        clearInterval(Etat.chrono);
+      },
+      liberer(){
+        try { localStorage.removeItem("eval_session_finale"); } catch(err){}
+        clearInterval(this.verrou);
+        if (this.canal) this.canal.close();
+      }
+    };
+
+    /* ==========================================================
+       SURVEILLANCE
+       ========================================================== */
+    const Surveillance = {
+      actif:false,
+      demarrer(){
+        this.actif = true;
+        document.addEventListener("visibilitychange", this.surVisibility);
+        window.addEventListener("blur", this.surBlur);
+        document.addEventListener("contextmenu", this.surContextMenu);
+        document.addEventListener("copy", this.surCopy);
+        document.addEventListener("paste", this.surPaste);
+        document.addEventListener("cut", this.surCut);
+        document.addEventListener("keydown", this.surKeyDown);
+        document.addEventListener("fullscreenchange", this.surFullscreen);
+      },
+      arreter(){
+        this.actif = false;
+        document.removeEventListener("visibilitychange", this.surVisibility);
+        window.removeEventListener("blur", this.surBlur);
+        document.removeEventListener("contextmenu", this.surContextMenu);
+        document.removeEventListener("copy", this.surCopy);
+        document.removeEventListener("paste", this.surPaste);
+        document.removeEventListener("cut", this.surCut);
+        document.removeEventListener("keydown", this.surKeyDown);
+        document.removeEventListener("fullscreenchange", this.surFullscreen);
+      },
+      enregistrer(type, description, grave=false){
+        if (Etat.testSoumis) return;
+        if ((type === "onglet-quitte" || type === "focus-perdu") && Date.now() < Etat.ignorerSurveillanceJusquA) return;
+        const maintenant = Date.now();
+        const dernier = Etat.violations[Etat.violations.length - 1];
+        if (dernier && maintenant - new Date(dernier.horodatage).getTime() < 1500) return;
+        Etat.violations.push({ type, description, grave, horodatage: new Date().toISOString() });
+        Surveillance.majCompteur();
+        Surveillance.afficherAvertissement(description);
+        if (Etat.violations.length >= Etat.maxViolations) Surveillance.soumissionForcee();
+      },
+      majCompteur(){
+        const n = Etat.violations.length;
+        $$(".point-v").forEach((el,i)=>el.classList.toggle("actif", i < n));
+        const pastille = $("pastille-surveillance");
+        pastille.classList.remove("alerte","critique","pause");
+        if (n === 1 || n === 2) pastille.classList.add("alerte");
+        if (n >= 3) pastille.classList.add("critique");
+      },
+      afficherAvertissement(description){
+        if (Etat.testSoumis) return;
+        suspendreChrono(true);
+        $("texte-avertissement").textContent = description;
+        const reste = Math.max(0, Etat.maxViolations - Etat.violations.length);
+        $("compte-strikes").innerHTML = `<strong>Incidents cumulés :</strong> ${Etat.violations.length} / ${Etat.maxViolations}. ${
+          reste > 0
+            ? `Encore ${reste} incident${reste>1?"s":""} et le test sera soumis automatiquement.`
+            : `Seuil atteint — soumission automatique en cours.`
+        }`;
+        $("voile-avertissement").classList.add("visible");
+      },
+      soumissionForcee(){
+        Surveillance.arreter();
+        $("voile-avertissement").classList.remove("visible");
+        $("voile-fin-incidents").classList.add("visible");
+      },
+      surVisibility(){
+        if (document.hidden && !Etat.testSoumis) Surveillance.enregistrer("onglet-quitte", "Le candidat a quitté l'onglet ou masqué la fenêtre.");
+      },
+      surBlur(){
+        if (!document.hidden && !Etat.testSoumis) Surveillance.enregistrer("focus-perdu", "La fenêtre d'évaluation a perdu le focus (autre application).");
+      },
+      surContextMenu(e){
+        if (Etat.ecran !== "test" || Etat.testSoumis) return;
+        e.preventDefault();
+        Surveillance.enregistrer("clic-droit", "Tentative d'ouverture du menu contextuel (clic droit).");
+      },
+      surCopy(e){
+        if (Etat.ecran !== "test" || Etat.testSoumis) return;
+        e.preventDefault();
+        Surveillance.enregistrer("copier", "Tentative de copier depuis l'environnement d'évaluation.");
+      },
+      surCut(e){
+        if (Etat.ecran !== "test" || Etat.testSoumis) return;
+        e.preventDefault();
+        Surveillance.enregistrer("couper", "Tentative de couper depuis l'environnement d'évaluation.");
+      },
+      surPaste(e){
+        if (Etat.ecran !== "test" || Etat.testSoumis) return;
+        e.preventDefault();
+        Surveillance.enregistrer("coller", "Tentative de coller dans l'environnement d'évaluation.");
+      },
+      surKeyDown(e){
+        if (Etat.ecran !== "test" || Etat.testSoumis) return;
+        const cible = e.target;
+        const estDansEditeur = cible && (cible.id === "editeur-word" || cible.id === "input-formule");
+        const ctrl = e.ctrlKey || e.metaKey;
+        if (!estDansEditeur && ctrl) {
+          const cle = e.key.toLowerCase();
+          if (["c","v","x","p","s"].includes(cle)) {
+            e.preventDefault();
+            Surveillance.enregistrer("raccourci-systeme", `Raccourci ${e.metaKey?"Cmd":"Ctrl"}+${cle.toUpperCase()} bloqué.`);
+            return;
+          }
+        }
+        if (e.key === "F12") {
+          e.preventDefault();
+          Surveillance.enregistrer("outils-dev", "Tentative d'ouverture des outils de développement (F12).");
+        }
+      },
+      surFullscreen(){
+        if (Etat.ecran !== "test" || Etat.testSoumis) return;
+        if (!document.fullscreenElement) Surveillance.enregistrer("plein-ecran-quitte", "Le candidat a quitté le mode plein écran.");
+      }
+    };
+
+    /* ==========================================================
+       CHRONOMÈTRE — avec suspension pendant modales
+       ========================================================== */
+    function formatTemps(s){
+      const m = Math.floor(s/60).toString().padStart(2,"0");
+      const r = (s%60).toString().padStart(2,"0");
+      return `${m}:${r}`;
+    }
+    function suspendreChrono(oui){
+      Etat.tempsSuspendu = !!oui;
+      const el = $("chrono");
+      const past = $("pastille-surveillance");
+      const txt = $("txt-surveillance");
+      if (oui){
+        el.classList.add("pause");
+        past.classList.add("pause");
+        txt.textContent = "Chrono suspendu";
+      } else {
+        el.classList.remove("pause");
+        past.classList.remove("pause");
+        txt.textContent = "Surveillance active";
+      }
+    }
+    function demarrerChrono(){
+      clearInterval(Etat.chrono);
+      const el = $("chrono");
+      el.textContent = formatTemps(Etat.tempsRestant);
+      Etat.chrono = setInterval(()=>{
+        if (Etat.testSoumis || Etat.tempsSuspendu) return;
+        Etat.tempsRestant--;
+        el.textContent = formatTemps(Math.max(0, Etat.tempsRestant));
+        if (Etat.tempsRestant <= 300) el.classList.add("alerte-fin");
+        if (Etat.tempsRestant <= 0) {
+          clearInterval(Etat.chrono);
+          soumettreTest(true);
+        }
+      }, 1000);
+    }
+
+    /* ==========================================================
+       PROGRESSION
+       ========================================================== */
+    function majProgression(){
+      const idx = ORDRE_SECTIONS.indexOf(Etat.sectionActive);
+      const etape = Math.max(1, (idx < 0 ? 0 : idx) + 1);
+      const totalSections = ORDRE_SECTIONS.length;
+      const lib = LIBELLES_SECTIONS[Etat.sectionActive];
+      const nomSec = lib ? lib.nom : "—";
+      $("txt-progression").textContent = `Étape ${etape} / ${totalSections} — ${nomSec}`;
+      const pct = Math.round((etape / totalSections) * 100);
+      $("jauge-progression").style.width = pct+"%";
+    }
+
+    /* ==========================================================
+       INDICES — système commun Word & Excel
+       ========================================================== */
+    function creerBoutonIndice(idTache, contenuIndice){
+      const conteneur = document.createElement("div");
+      conteneur.style.width = "100%";
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn-indice";
+      btn.innerHTML = `<span class="cle">💡</span> Voir l'indice`;
+
+      const zoneIndice = document.createElement("div");
+      zoneIndice.className = "indice-contenu";
+      zoneIndice.innerHTML = `<strong>Indice :</strong> ${contenuIndice}`;
+
+      btn.addEventListener("click", (e)=>{
+        e.stopPropagation();
+        const ouvert = zoneIndice.classList.toggle("visible");
+        if (ouvert){
+          btn.innerHTML = `<span class="cle">💡</span> Masquer l'indice`;
+          if (!Etat.indicesUtilises[idTache]){
+            Etat.indicesUtilises[idTache] = { consulteLe: new Date().toISOString() };
+          }
+          majIndicateursIndiceUtilise(idTache);
+        } else {
+          btn.innerHTML = `<span class="cle">💡</span> Voir l'indice`;
+        }
+      });
+      conteneur.appendChild(btn);
+      conteneur.appendChild(zoneIndice);
+      return conteneur;
+    }
+
+    function majIndicateursIndiceUtilise(idTache){
+      const blocWord = $("tw-"+idTache);
+      const blocExcel = $("te-"+idTache);
+      const bloc = blocWord || blocExcel;
+      if (!bloc) return;
+      if (bloc.querySelector(".indice-utilise-tag")) return;
+      const tag = document.createElement("span");
+      tag.className = "indice-utilise-tag";
+      tag.textContent = "Indice consulté";
+      const titre = bloc.querySelector(".tache-titre");
+      if (titre) titre.appendChild(tag);
+    }
+
+    /* ==========================================================
+       SECTION A — Simulateur Word
+       ========================================================== */
+    const ContenuInitialWord = `
+      <p data-cible="titre-principal">Rapport mensuel — Secrétariat médical</p>
+      <p>Bonjour,</p>
+      <p>Veuillez noter que la demande de reprise de rendez-vous est <span data-cible="mot-urgent">URGENT</span> et doit être traitée aujourd'hui.</p>
+      <p data-cible="paragraphe-contact">Pour toute question, communiquez avec le secrétariat avant 16 h.</p>
+      <p>Documents à apporter :</p>
+      <p data-cible="liste-docs">Carte d'assurance maladie</p>
+      <p data-cible="liste-docs">Pièce d'identité avec photo</p>
+      <p data-cible="liste-docs">Liste des médicaments actuels</p>
+      <p data-cible="zone-tableau">Tableau des prochains rendez-vous :</p>
+      <p>&nbsp;</p>
+    `.trim();
+
+    let timerSurbrillance = null;
+
+    function construireWord(){
+      const edit = $("editeur-word");
+      edit.innerHTML = ContenuInitialWord;
+      const panneau = $("taches-word");
+      panneau.innerHTML = "<h3>Tâches à accomplir</h3>";
+      TACHES_WORD.forEach(t=>{
+        const bloc = document.createElement("div");
+        bloc.className = "tache";
+        bloc.id = "tw-"+t.id;
+        bloc.setAttribute("role","button");
+        bloc.setAttribute("tabindex","0");
+        bloc.innerHTML = `
+          <div class="tache-titre">${t.titre}</div>
+          <div class="tache-description">${t.description}</div>
+          <div class="tache-meta">
+            <span class="tache-efficacite">En attente</span>
+          </div>
+        `;
+        const meta = bloc.querySelector(".tache-meta");
+        meta.appendChild(creerBoutonIndice(t.id, t.indice));
+        bloc.addEventListener("click", (e)=>{
+          if (e.target.closest(".btn-indice") || e.target.closest(".indice-contenu")) return;
+          focaliserCibleWord(t);
+        });
+        bloc.addEventListener("keydown", (e)=>{ if (e.key==="Enter"||e.key===" ") { e.preventDefault(); focaliserCibleWord(t); } });
+        panneau.appendChild(bloc);
+      });
+
+      // Ruban : boutons avec data-commande
+      $$("#ruban-word .rbn-btn[data-commande]").forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          const cmd = btn.dataset.commande;
+          edit.focus();
+          document.execCommand(cmd, false, null);
+          majEtatBoutonsWord();
+          verifierTachesWord();
+          majCompteurMots();
+        });
+      });
+
+      // Galerie de styles (boutons cliquables)
+      $$("#ruban-word .style-item").forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          const val = btn.dataset.style;
+          edit.focus();
+          const tag = val === "h1" ? "h1" : val === "h2" ? "h2" : "p";
+          document.execCommand("formatBlock", false, tag);
+          verifierTachesWord();
+        });
+      });
+
+      $("btn-inserer-tableau").addEventListener("click", ouvrirDialogueTableau);
+
+      edit.addEventListener("input", ()=>{ verifierTachesWord(); majCompteurMots(); });
+      edit.addEventListener("paste", (e)=>e.preventDefault());
+      edit.addEventListener("drop", (e)=>e.preventDefault());
+      document.addEventListener("selectionchange", majEtatBoutonsWord);
+      majCompteurMots();
+    }
+
+    function majCompteurMots(){
+      const edit = $("editeur-word");
+      const texte = edit.textContent.trim();
+      const mots = texte ? texte.split(/\s+/).length : 0;
+      const el = $("mots-word");
+      if (el) el.textContent = mots + " mot" + (mots>1?"s":"");
+    }
+
+    function focaliserCibleWord(tache){
+      const edit = $("editeur-word");
+      if (!tache.cibleSelector) return;
+      const elts = edit.querySelectorAll(tache.cibleSelector);
+      if (!elts.length) return;
+      clearTimeout(timerSurbrillance);
+      edit.querySelectorAll(".highlight-cible").forEach(e=>e.classList.remove("highlight-cible"));
+      elts.forEach(e=>e.classList.add("highlight-cible"));
+      $$("#taches-word .tache").forEach(n=>n.classList.remove("active"));
+      $("tw-"+tache.id).classList.add("active");
+      elts[0].scrollIntoView({ block:"center", behavior:"smooth" });
+      const range = document.createRange();
+      range.selectNodeContents(elts[0]);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      edit.focus();
+      timerSurbrillance = setTimeout(()=>{
+        edit.querySelectorAll(".highlight-cible").forEach(e=>e.classList.remove("highlight-cible"));
+      }, 4000);
+    }
+
+    function majEtatBoutonsWord(){
+      $$("#ruban-word .rbn-btn[data-commande]").forEach(btn=>{
+        const cmd = btn.dataset.commande;
+        if (!cmd) return;
+        try { btn.classList.toggle("actif", document.queryCommandState(cmd)); } catch(e){}
+      });
+    }
+
+    function verifierTachesWord(){
+      const edit = $("editeur-word");
+      TACHES_WORD.forEach(t=>{
+        const bloc = $("tw-"+t.id);
+        const r = t.verifier(edit);
+        if (r.ok){
+          if (!Etat.tachesWord[t.id] || !Etat.tachesWord[t.id].reussi) {
+            Etat.tachesWord[t.id] = { reussi:true, note:1 };
+          }
+          bloc.classList.add("reussie");
+          bloc.querySelector(".tache-efficacite").textContent = "Réussie · 100 %";
+        } else {
+          bloc.classList.remove("reussie");
+          bloc.querySelector(".tache-efficacite").textContent = "En cours";
+        }
+      });
+      majProgression();
+    }
+
+    function ouvrirDialogueTableau(){
+      suspendreChrono(true);
+      $("voile-tableau").classList.add("visible");
+    }
+    function fermerDialogueTableau(){
+      $("voile-tableau").classList.remove("visible");
+      suspendreChrono(false);
+    }
+    function insererTableau(){
+      const l = Math.max(2, Math.min(10, parseInt($("nb-lignes-tbl").value,10) || 3));
+      const c = Math.max(2, Math.min(8,  parseInt($("nb-col-tbl").value,10)   || 3));
+      const tbl = document.createElement("table");
+      tbl.className = "tbl-word";
+      const thead = document.createElement("thead");
+      const trh = document.createElement("tr");
+      for (let k=0;k<c;k++){
+        const th = document.createElement("th");
+        th.textContent = "Colonne "+(k+1);
+        trh.appendChild(th);
+      }
+      thead.appendChild(trh);
+      tbl.appendChild(thead);
+      const tbody = document.createElement("tbody");
+      for (let i=1;i<l;i++){
+        const tr = document.createElement("tr");
+        for (let k=0;k<c;k++){
+          const td = document.createElement("td");
+          td.innerHTML = "&nbsp;";
+          tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+      }
+      tbl.appendChild(tbody);
+      const edit = $("editeur-word");
+      edit.appendChild(tbl);
+      fermerDialogueTableau();
+      verifierTachesWord();
+    }
+
+    /* ==========================================================
+       SECTION B — Questions de Français
+       ========================================================== */
+    function construireFrancais(){
+      const zone = $("zone-francais");
+      zone.innerHTML = "";
+      TACHES_FRANCAIS.forEach((q, idx)=>{
+        const bloc = document.createElement("div");
+        bloc.className = "question-francais";
+        bloc.id = "qf-"+q.id;
+        bloc.dataset.id = q.id;
+
+        const entete = document.createElement("div");
+        entete.className = "qf-entete";
+        entete.innerHTML = `
+          <span class="qf-numero">Question ${idx+1} / ${TACHES_FRANCAIS.length}</span>
+          <span class="qf-etat">En attente</span>
+        `;
+
+        const enonce = document.createElement("div");
+        enonce.className = "qf-enonce";
+        enonce.innerHTML = q.question;
+
+        const choix = document.createElement("div");
+        choix.className = "qf-choix";
+        q.choix.forEach(c=>{
+          const label = document.createElement("label");
+          label.className = "choix-item";
+          label.dataset.valeur = c.id;
+          label.innerHTML = `
+            <input type="radio" name="qf-${q.id}" value="${c.id}" />
+            <span class="choix-lettre">${c.id.toUpperCase()}</span>
+            <span class="choix-texte">${c.texte}</span>
+          `;
+          label.addEventListener("click", (e)=>{
+            e.preventDefault();
+            selectionnerReponseFrancais(q, c.id);
+          });
+          choix.appendChild(label);
+        });
+
+        const pied = document.createElement("div");
+        pied.className = "qf-pied";
+        pied.appendChild(creerBoutonIndice(q.id, q.indice));
+        const fbOk = document.createElement("span");
+        fbOk.className = "feedback-reussi";
+        fbOk.textContent = "✓ Bonne réponse · 100 %";
+        const fbKo = document.createElement("span");
+        fbKo.className = "feedback-rate";
+        fbKo.textContent = "Ce n'est pas la bonne réponse — vous pouvez en choisir une autre.";
+        pied.appendChild(fbOk);
+        pied.appendChild(fbKo);
+
+        bloc.appendChild(entete);
+        bloc.appendChild(enonce);
+        bloc.appendChild(choix);
+        bloc.appendChild(pied);
+        zone.appendChild(bloc);
+      });
+      majProgressionFrancais();
+    }
+
+    function selectionnerReponseFrancais(question, valeurChoisie){
+      const bloc = $("qf-"+question.id);
+      if (!bloc) return;
+      $$(".choix-item", bloc).forEach(ci=>{
+        ci.classList.remove("selectionne","correct","incorrect");
+      });
+      const itemChoisi = bloc.querySelector(`.choix-item[data-valeur="${valeurChoisie}"]`);
+      if (!itemChoisi) return;
+      itemChoisi.classList.add("selectionne");
+      const radio = itemChoisi.querySelector("input[type='radio']");
+      if (radio) radio.checked = true;
+
+      const etat = bloc.querySelector(".qf-etat");
+      const estBonne = valeurChoisie === question.bonneReponse;
+
+      Etat.tachesFrancais[question.id] = {
+        choisi: valeurChoisie,
+        reussi: estBonne,
+        note: estBonne ? 1 : 0
+      };
+
+      bloc.classList.remove("reussie","ratee");
+      if (estBonne){
+        bloc.classList.add("reussie");
+        itemChoisi.classList.add("correct");
+        etat.textContent = "Réussie · 100 %";
+        etat.className = "qf-etat reussi";
+      } else {
+        bloc.classList.add("ratee");
+        itemChoisi.classList.add("incorrect");
+        etat.textContent = "À revoir · 0 %";
+        etat.className = "qf-etat rate";
+      }
+      majProgressionFrancais();
+      majProgression();
+    }
+
+    function majProgressionFrancais(){
+      const total = TACHES_FRANCAIS.length;
+      const reussies = Object.values(Etat.tachesFrancais).filter(t=>t&&t.reussi).length;
+      const el = $("progres-francais");
+      if (el) el.textContent = `${reussies} / ${total} réussies`;
+    }
+
+    /* ==========================================================
+       SECTION B — Simulateur Excel
+       ========================================================== */
+    const LIGNES_EXCEL = 14;
+    const COLONNES_EXCEL = ["A","B","C","D","E","F","G","H"];
+    const Tableur = {
+      brut: {},
+      actif: "A1",
+      selection: { debut: "A1", fin: "A1" },
+      valeurCalculee(ref){
+        const v = this.brut[ref];
+        if (v === undefined || v === null || v === "") return "";
+        if (typeof v === "string" && v.startsWith("=")) return evaluerFormule(v, this);
+        const n = Number(v.toString().replace(",","."));
+        return isNaN(n) ? v : n;
+      },
+      formule(ref){ return this.brut[ref] || ""; },
+      definir(ref, val){ this.brut[ref] = val; }
+    };
+
+    let dragSelectionActive = false;
+
+    /* ----------------------------------------------------------
+       Mode « édition de formule » — comme le vrai Excel.
+       Quand l'utilisateur tape =SOMME( puis clique/glisse sur des
+       cellules, on insère leurs références dans la formule au lieu
+       de simplement déplacer la cellule active.
+       ---------------------------------------------------------- */
+    const EditFormule = {
+      utilisateurEditeur: false,   // l'utilisateur a interagi avec la barre de formule
+      enPointage: false,           // souris en train de désigner une plage de référence
+      cellDebut: null,             // 1ère cellule cliquée pendant le pointage
+      debutInsertion: -1,          // position dans l'input où la réf est insérée
+      finInsertion: -1,            // position de fin de la réf/plage insérée
+      valeurAvantEdition: "",      // valeur originale (pour Escape)
+      cellOrigine: null,           // cellule active au début de l'édition
+      reset(){
+        this.utilisateurEditeur = false;
+        this.enPointage = false;
+        this.cellDebut = null;
+        this.debutInsertion = -1;
+        this.finInsertion = -1;
+        this.valeurAvantEdition = "";
+        this.cellOrigine = null;
+        nettoyerHighlightRefs();
+        this.majVisuel();
+      },
+      activerSiPasDeja(){
+        if (!this.utilisateurEditeur){
+          this.utilisateurEditeur = true;
+          this.valeurAvantEdition = $("input-formule").value;
+          this.cellOrigine = Tableur.actif;
+        }
+        this.majVisuel();
+      },
+      majVisuel(){
+        const input = $("input-formule");
+        const grille = $("grille-excel");
+        if (!input || !grille) return;
+        const enFormule = this.utilisateurEditeur && input.value.startsWith("=");
+        input.classList.toggle("en-edition", enFormule);
+        grille.classList.toggle("ref-formule-actif", enFormule);
+      }
+    };
+
+    function estEnModeFormuleSaisie(){
+      const input = $("input-formule");
+      if (!input) return false;
+      return EditFormule.utilisateurEditeur && input.value.startsWith("=");
+    }
+
+    function nettoyerHighlightRefs(){
+      $$("#grille-excel td.ref-pointee").forEach(td=>td.classList.remove("ref-pointee"));
+    }
+
+    function highlightPlagePointee(refDebut, refFin){
+      nettoyerHighlightRefs();
+      if (!refDebut) return;
+      const d = decomposer(refDebut);
+      const f = decomposer(refFin || refDebut);
+      const cMin = Math.min(col2n(d.col), col2n(f.col));
+      const cMax = Math.max(col2n(d.col), col2n(f.col));
+      const lMin = Math.min(d.ligne, f.ligne);
+      const lMax = Math.max(d.ligne, f.ligne);
+      for (let l=lMin; l<=lMax; l++){
+        for (let c=cMin; c<=cMax; c++){
+          const ref = n2col(c)+l;
+          const td = document.querySelector(`#grille-excel td[data-ref="${ref}"]`);
+          if (td) td.classList.add("ref-pointee");
+        }
+      }
+    }
+
+    function debuterPointageRef(ref){
+      const input = $("input-formule");
+      EditFormule.activerSiPasDeja();
+      EditFormule.enPointage = true;
+      EditFormule.cellDebut = ref;
+
+      const pos = (input.selectionStart != null) ? input.selectionStart : input.value.length;
+      let avant = input.value.slice(0, pos);
+      const apres = input.value.slice(input.selectionEnd != null ? input.selectionEnd : pos);
+
+      // En mode « pointage », si juste avant le curseur on a déjà une réf/plage
+      // valide (ex. l'utilisateur vient de pointer une autre cellule sans taper
+      // d'opérateur entre-temps), on la remplace par la nouvelle réf.
+      const SEPARATEUR = /[=+\-*/(;,:^<>%\s]/;
+      let debutRempl = avant.length;
+      const matchPlage = avant.match(/([A-Z]+\d+):([A-Z]+\d+)$/);
+      const matchRef = avant.match(/([A-Z]+\d+)$/);
+      if (matchPlage){
+        const charAvant = avant.charAt(avant.length - matchPlage[0].length - 1);
+        if (charAvant === "" || SEPARATEUR.test(charAvant)){
+          debutRempl = avant.length - matchPlage[0].length;
+        }
+      } else if (matchRef){
+        const charAvant = avant.charAt(avant.length - matchRef[0].length - 1);
+        if (charAvant === "" || SEPARATEUR.test(charAvant)){
+          debutRempl = avant.length - matchRef[0].length;
+        }
+      }
+
+      const nouveau = input.value.slice(0, debutRempl) + ref + apres;
+      input.value = nouveau;
+      EditFormule.debutInsertion = debutRempl;
+      EditFormule.finInsertion = debutRempl + ref.length;
+      try { input.setSelectionRange(EditFormule.finInsertion, EditFormule.finInsertion); } catch(e){}
+      input.focus();
+      highlightPlagePointee(ref, ref);
+    }
+
+    function etendrePointageRef(ref){
+      if (!EditFormule.enPointage || !EditFormule.cellDebut) return;
+      const input = $("input-formule");
+      const txt = ref === EditFormule.cellDebut
+        ? EditFormule.cellDebut
+        : `${EditFormule.cellDebut}:${ref}`;
+      const debut = EditFormule.debutInsertion;
+      const fin = EditFormule.finInsertion;
+      const nouveau = input.value.slice(0, debut) + txt + input.value.slice(fin);
+      input.value = nouveau;
+      EditFormule.finInsertion = debut + txt.length;
+      try { input.setSelectionRange(EditFormule.finInsertion, EditFormule.finInsertion); } catch(e){}
+      highlightPlagePointee(EditFormule.cellDebut, ref);
+    }
+
+    function terminerPointageRef(){
+      EditFormule.enPointage = false;
+      $("input-formule").focus();
+    }
+
+    function annulerEditionFormule(){
+      const input = $("input-formule");
+      input.value = EditFormule.valeurAvantEdition;
+      EditFormule.reset();
+      input.blur();
+    }
+
+    function construireExcel(){
+      Tableur.definir("A1","Clinique");
+      Tableur.definir("B1","Responsable");
+      Tableur.definir("C1","Rendez-vous");
+      Tableur.definir("A2","Clinique A"); Tableur.definir("B2","Dr. Gagnon"); Tableur.definir("C2","28");
+      Tableur.definir("A3","Clinique B"); Tableur.definir("B3","Dr. Tremblay"); Tableur.definir("C3","31");
+      Tableur.definir("A4","Clinique C"); Tableur.definir("B4","Dre. Roy"); Tableur.definir("C4","19");
+      Tableur.definir("A5","Clinique D"); Tableur.definir("B5","Dr. Côté"); Tableur.definir("C5","22");
+      Tableur.definir("A6","Clinique E"); Tableur.definir("B6","Dre. Lévesque"); Tableur.definir("C6","23");
+      Tableur.definir("A7","Clinique F"); Tableur.definir("B7","Dr. Savard"); Tableur.definir("C7","24");
+      Tableur.definir("A8","Total");
+      Tableur.definir("A9","Moyenne");
+      Tableur.definir("D1","Statut");
+      Tableur.definir("F1","Clinique recherchée");
+      Tableur.definir("G1","Rendez-vous");
+      Tableur.definir("F2","Clinique B");
+      Tableur.definir("F4","Seuil 25+");
+      Tableur.definir("G3","Nb ≥ 25");
+
+      const preRemplis = new Set([
+        "A1","B1","C1","D1","F1","G1","F4","G3",
+        "A2","B2","A3","B3","A4","B4","A5","B5","A6","B6","A7","B7",
+        "C2","C3","C4","C5","C6","C7",
+        "A8","A9","F2"
+      ]);
+
+      const grille = $("grille-excel");
+      const table = document.createElement("table");
+      table.className = "tableur";
+      const thead = document.createElement("thead");
+      const headRow = document.createElement("tr");
+      headRow.appendChild(document.createElement("th"));
+      COLONNES_EXCEL.forEach(c=>{
+        const th = document.createElement("th");
+        th.textContent = c;
+        th.dataset.col = c;
+        headRow.appendChild(th);
+      });
+      thead.appendChild(headRow);
+      table.appendChild(thead);
+      const tbody = document.createElement("tbody");
+      for (let l=1; l<=LIGNES_EXCEL; l++){
+        const tr = document.createElement("tr");
+        const th = document.createElement("th");
+        th.textContent = l;
+        th.dataset.row = l;
+        tr.appendChild(th);
+        COLONNES_EXCEL.forEach(c=>{
+          const ref = c+l;
+          const td = document.createElement("td");
+          td.dataset.ref = ref;
+          if (preRemplis.has(ref)) td.classList.add("pre-rempli");
+          td.addEventListener("mousedown", (e)=>{
+            if (e.button !== 0) return;
+            e.preventDefault();
+            // Mode édition de formule : on insère la réf de la cellule
+            // dans la barre de formule au lieu de naviguer.
+            if (estEnModeFormuleSaisie()){
+              if (e.shiftKey && EditFormule.cellDebut){
+                etendrePointageRef(ref);
+              } else {
+                debuterPointageRef(ref);
+              }
+              return;
+            }
+            // Mode normal : sélection / navigation
+            if (e.shiftKey) {
+              etendreSelection(ref);
+            } else {
+              selectionnerCellule(ref);
+              dragSelectionActive = true;
+              $("grille-excel").classList.add("en-selection");
+            }
+          });
+          td.addEventListener("mouseenter", ()=>{
+            if (EditFormule.enPointage){
+              etendrePointageRef(ref);
+            } else if (dragSelectionActive) {
+              etendreSelection(ref);
+            }
+          });
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      }
+      table.appendChild(tbody);
+      grille.innerHTML = "";
+      grille.appendChild(table);
+
+      const input = $("input-formule");
+
+      // L'utilisateur clique directement dans la barre de formule → entrée explicite en édition
+      input.addEventListener("mousedown", ()=>{
+        EditFormule.activerSiPasDeja();
+      });
+      input.addEventListener("input", ()=>{
+        EditFormule.activerSiPasDeja();
+        // Si on tape un opérateur ou une parenthèse fermante, on quitte le pointage
+        // (un nouveau clic sur une cellule recommencera un nouveau pointage)
+        EditFormule.enPointage = false;
+        EditFormule.cellDebut = null;
+        nettoyerHighlightRefs();
+      });
+
+      input.addEventListener("keydown", (e)=>{
+        if (e.key === "Enter"){
+          e.preventDefault();
+          const cellEdition = EditFormule.cellOrigine || Tableur.actif;
+          enregistrerFormule(cellEdition, input.value);
+          EditFormule.reset();
+          selectionnerCellule(incrementerLigne(cellEdition));
+        } else if (e.key === "Escape"){
+          e.preventDefault();
+          if (EditFormule.utilisateurEditeur){
+            annulerEditionFormule();
+          }
+        } else if (e.key === "Tab"){
+          e.preventDefault();
+          const cellEdition = EditFormule.cellOrigine || Tableur.actif;
+          enregistrerFormule(cellEdition, input.value);
+          EditFormule.reset();
+          // Naviguer vers la cellule suivante (à droite)
+          const d = decomposer(cellEdition);
+          const nextCol = n2col(col2n(d.col) + 1);
+          if (col2n(nextCol) <= COLONNES_EXCEL.length){
+            selectionnerCellule(nextCol + d.ligne);
+          }
+        }
+      });
+
+      input.addEventListener("blur", ()=>{
+        // Petit délai pour permettre au mousedown sur cellule de s'exécuter
+        // avant que le blur ne valide la formule.
+        setTimeout(()=>{
+          if (EditFormule.enPointage) return; // mousedown sur cellule en cours
+          if (document.activeElement === input) return; // refocus déjà fait
+          if (EditFormule.utilisateurEditeur){
+            const cellEdition = EditFormule.cellOrigine || Tableur.actif;
+            enregistrerFormule(cellEdition, input.value);
+            EditFormule.reset();
+          }
+        }, 50);
+      });
+
+      $("btn-somme-auto").addEventListener("click", ()=>{
+        const ref = Tableur.actif;
+        const {col,ligne} = decomposer(ref);
+        let debut = ligne-1;
+        while (debut>=1){
+          const v = Tableur.brut[col+debut];
+          if (v === undefined || v === "" || isNaN(Number(v.toString().replace(",",".")))) break;
+          debut--;
+        }
+        debut++;
+        if (debut < ligne){
+          const formule = `=SOMME(${col}${debut}:${col}${ligne-1})`;
+          enregistrerFormule(ref, formule);
+          input.value = formule;
+        }
+      });
+
+      document.addEventListener("mouseup", ()=>{
+        if (EditFormule.enPointage){
+          terminerPointageRef();
+          // L'édition continue (utilisateur peut taper +, *, ; etc. puis pointer une autre cellule)
+        }
+        if (dragSelectionActive) {
+          dragSelectionActive = false;
+          const g = $("grille-excel");
+          if (g) g.classList.remove("en-selection");
+        }
+      });
+      document.addEventListener("mouseleave", ()=>{
+        if (EditFormule.enPointage){
+          terminerPointageRef();
+        }
+        if (dragSelectionActive) {
+          dragSelectionActive = false;
+          const g = $("grille-excel");
+          if (g) g.classList.remove("en-selection");
+        }
+      });
+
+      const panneau = $("taches-excel");
+      panneau.innerHTML = "<h3>Tâches à accomplir</h3>";
+      TACHES_EXCEL.forEach(t=>{
+        const bloc = document.createElement("div");
+        bloc.className = "tache";
+        bloc.id = "te-"+t.id;
+        bloc.setAttribute("role","button");
+        bloc.setAttribute("tabindex","0");
+        bloc.innerHTML = `
+          <div class="tache-titre">${t.titre}</div>
+          <div class="tache-description">${t.description}</div>
+          <div class="tache-meta">
+            <span>Cellule cible : <strong>${t.cellCible}</strong></span>
+            <span class="tache-efficacite">En attente</span>
+          </div>
+        `;
+        const meta = bloc.querySelector(".tache-meta");
+        meta.appendChild(creerBoutonIndice(t.id, t.indice));
+        bloc.addEventListener("click", (e)=>{
+          if (e.target.closest(".btn-indice") || e.target.closest(".indice-contenu")) return;
+          focaliserCibleExcel(t);
+        });
+        bloc.addEventListener("keydown", (e)=>{ if (e.key==="Enter"||e.key===" ") { e.preventDefault(); focaliserCibleExcel(t); } });
+        panneau.appendChild(bloc);
+      });
+
+      afficherGrille();
+      selectionnerCellule("C8");
+    }
+
+    function focaliserCibleExcel(tache){
+      $$("#taches-excel .tache").forEach(n=>n.classList.remove("active"));
+      $("te-"+tache.id).classList.add("active");
+      selectionnerCellule(tache.cellCible);
+      $$("#grille-excel td").forEach(td=>td.classList.remove("cible-hint"));
+      const cible = document.querySelector(`#grille-excel td[data-ref="${tache.cellCible}"]`);
+      if (cible){
+        cible.classList.add("cible-hint");
+        cible.scrollIntoView({ block:"center", behavior:"smooth" });
+        setTimeout(()=>cible.classList.remove("cible-hint"), 3000);
+      }
+    }
+
+    function decomposer(ref){
+      const m = ref.match(/^([A-Z]+)(\d+)$/);
+      return { col: m[1], ligne: parseInt(m[2],10) };
+    }
+    function incrementerLigne(ref){
+      const { col, ligne } = decomposer(ref);
+      return col + Math.min(LIGNES_EXCEL, ligne+1);
+    }
+    function selectionnerCellule(ref){
+      Tableur.actif = ref;
+      Tableur.selection.debut = ref;
+      Tableur.selection.fin = ref;
+      $("input-formule").value = Tableur.formule(ref);
+      $$("#grille-excel td").forEach(td=>td.classList.toggle("active", td.dataset.ref === ref));
+      // Entêtes de lignes/colonnes actives (cellule active uniquement)
+      const d = decomposer(ref);
+      $$("#grille-excel thead th").forEach(th=>th.classList.toggle("col-active", th.dataset.col === d.col));
+      $$("#grille-excel tbody th").forEach(th=>th.classList.toggle("row-active", th.dataset.row === String(d.ligne)));
+      appliquerSelection();
+      setTimeout(()=>$("input-formule").focus(), 10);
+    }
+
+    function etendreSelection(ref){
+      Tableur.selection.fin = ref;
+      appliquerSelection();
+    }
+
+    function obtenirPlageSelection(){
+      const d = decomposer(Tableur.selection.debut);
+      const f = decomposer(Tableur.selection.fin);
+      const cMin = Math.min(col2n(d.col), col2n(f.col));
+      const cMax = Math.max(col2n(d.col), col2n(f.col));
+      const lMin = Math.min(d.ligne, f.ligne);
+      const lMax = Math.max(d.ligne, f.ligne);
+      const refs = [];
+      for (let l = lMin; l <= lMax; l++){
+        for (let c = cMin; c <= cMax; c++){
+          refs.push(n2col(c) + l);
+        }
+      }
+      return { refs, cMin, cMax, lMin, lMax };
+    }
+
+    function appliquerSelection(){
+      const plage = obtenirPlageSelection();
+      const refsSet = new Set(plage.refs);
+      $$("#grille-excel td").forEach(td=>{
+        td.classList.toggle("selectionnee", refsSet.has(td.dataset.ref));
+      });
+      $$("#grille-excel thead th").forEach(th=>{
+        if (!th.dataset.col) return;
+        const n = col2n(th.dataset.col);
+        th.classList.toggle("col-selection", n >= plage.cMin && n <= plage.cMax);
+      });
+      $$("#grille-excel tbody th").forEach(th=>{
+        if (!th.dataset.row) return;
+        const n = parseInt(th.dataset.row, 10);
+        th.classList.toggle("row-selection", n >= plage.lMin && n <= plage.lMax);
+      });
+      majZoneNom(plage);
+      majResumeExcel(plage);
+    }
+
+    function majZoneNom(plage){
+      const el = $("ref-cellule-active");
+      if (!el) return;
+      if (!plage) plage = obtenirPlageSelection();
+      if (plage.refs.length <= 1){
+        el.textContent = Tableur.actif;
+      } else {
+        const nbL = plage.lMax - plage.lMin + 1;
+        const nbC = plage.cMax - plage.cMin + 1;
+        el.textContent = `${nbL}L × ${nbC}C`;
+      }
+    }
+
+    function formaterNombreExcel(n){
+      if (Number.isInteger(n)) return String(n);
+      return (Math.round(n * 100) / 100).toString().replace(".", ",");
+    }
+
+    function majResumeExcel(plage){
+      const el = $("resume-excel");
+      if (!el) return;
+      if (!plage) plage = obtenirPlageSelection();
+      const valeursNum = [];
+      let nb = 0;
+      plage.refs.forEach(ref=>{
+        const v = Tableur.valeurCalculee(ref);
+        if (v !== "" && v !== null && v !== undefined && v !== "#ERR"){
+          nb++;
+          if (typeof v === "number" && !isNaN(v)) valeursNum.push(v);
+        }
+      });
+      if (valeursNum.length){
+        const somme = valeursNum.reduce((a,b)=>a+b, 0);
+        const moy = somme / valeursNum.length;
+        el.textContent = `Moyenne : ${formaterNombreExcel(moy)}   Nb : ${nb}   Somme : ${formaterNombreExcel(somme)}`;
+      } else {
+        el.textContent = `Moyenne : —   Nb : ${nb}   Somme : —`;
+      }
+    }
+
+    function enregistrerFormule(ref, valeur){
+      Tableur.definir(ref, valeur);
+      afficherGrille();
+      verifierTachesExcel();
+      appliquerSelection();
+    }
+    function afficherGrille(){
+      $$("#grille-excel td").forEach(td=>{
+        const ref = td.dataset.ref;
+        const v = Tableur.valeurCalculee(ref);
+        td.classList.remove("numerique","erreur");
+        let aff = "";
+        if (v === "" || v === null || v === undefined) aff = "";
+        else if (v === "#ERR") { aff = "#ERR"; td.classList.add("erreur"); }
+        else if (typeof v === "number") {
+          aff = Number.isInteger(v) ? String(v) : v.toFixed(2).replace(".",",");
+          td.classList.add("numerique");
+        } else aff = String(v);
+        td.textContent = aff;
+      });
+    }
+
+    function retirerEspacesHorsChaines(s){
+      let r = "", dansChaine = false, car = "";
+      for (const c of s){
+        if (dansChaine){
+          r += c;
+          if (c === car) dansChaine = false;
+        } else if (c === '"' || c === "'"){
+          dansChaine = true; car = c; r += c;
+        } else if (!/\s/.test(c)) r += c;
+      }
+      return r;
+    }
+
+    function evaluerFormule(f, sheet){
+      try {
+        const expr = retirerEspacesHorsChaines(f.substring(1));
+        let r = expr;
+        r = r.replace(/NB\.SI\(([^)]+)\)/gi, (m, args)=>{
+          const parts = args.split(/[;,]/);
+          if (parts.length < 2) return 0;
+          const plage = resoudrePlage(parts[0].trim(), sheet);
+          const crit = parts.slice(1).join(";").trim().replace(/^["']|["']$/g,"");
+          const mOp = crit.match(/^(>=|<=|<>|=|>|<)(.+)$/);
+          let op = "=", val = crit;
+          if (mOp){ op = mOp[1]; val = mOp[2]; }
+          const nv = Number(val.replace(",","."));
+          const cible = isNaN(nv) ? val : nv;
+          let c = 0;
+          plage.forEach(x=>{
+            const nx = typeof x === "number" ? x : (isNaN(Number(x)) ? x : Number(x));
+            let ok = false;
+            switch(op){
+              case ">":  ok = nx > cible; break;
+              case "<":  ok = nx < cible; break;
+              case ">=": ok = nx >= cible; break;
+              case "<=": ok = nx <= cible; break;
+              case "<>": ok = nx != cible; break;
+              case "=":  ok = nx == cible; break;
+            }
+            if (ok) c++;
+          });
+          return c;
+        });
+        r = r.replace(/SOMME\(([^)]+)\)/gi, (m, args)=>{
+          return resoudrePlageArgs(args, sheet).reduce((a,b)=>a+(Number(b)||0),0);
+        });
+        r = r.replace(/MOYENNE\(([^)]+)\)/gi, (m, args)=>{
+          const arr = resoudrePlageArgs(args, sheet).map(v=>Number(v)||0);
+          return arr.length ? (arr.reduce((a,b)=>a+b,0)/arr.length) : 0;
+        });
+        r = r.replace(/MAX\(([^)]+)\)/gi, (m, args)=>{
+          const arr = resoudrePlageArgs(args, sheet).map(v=>Number(v)).filter(v=>!isNaN(v));
+          return arr.length ? Math.max(...arr) : 0;
+        });
+        r = r.replace(/MIN\(([^)]+)\)/gi, (m, args)=>{
+          const arr = resoudrePlageArgs(args, sheet).map(v=>Number(v)).filter(v=>!isNaN(v));
+          return arr.length ? Math.min(...arr) : 0;
+        });
+        r = r.replace(/SI\(([^;,]+)[;,]([^;,]+)[;,]([^)]+)\)/gi, (m,cond,vr,fx)=>{
+          const cEval = evaluerComparaison(cond, sheet);
+          const val = cEval ? nettoyerValeur(vr,sheet) : nettoyerValeur(fx,sheet);
+          return JSON.stringify(val);
+        });
+        r = r.replace(/RECHERCHEV\(([^;,]+)[;,]([^;,]+)[;,](\d+)(?:[;,](FAUX|VRAI|0|1))?\)/gi, (m,v,plage,col)=>{
+          const valeur = (evaluerRef(v.trim(), sheet)||"").toString();
+          const mp = plage.trim().match(/^([A-Z]+)(\d+):([A-Z]+)(\d+)$/);
+          if (!mp) return JSON.stringify("#ERR");
+          const cDeb = mp[1], lDeb = +mp[2], cFin = mp[3], lFin = +mp[4];
+          const colDeb = col2n(cDeb), colFin = col2n(cFin), colCible = colDeb + (parseInt(col,10)-1);
+          if (colCible > colFin) return JSON.stringify("#ERR");
+          for (let l=lDeb; l<=lFin; l++){
+            const cle = (sheet.valeurCalculee(cDeb+l)||"").toString();
+            if (cle === valeur) return JSON.stringify(sheet.valeurCalculee(n2col(colCible)+l));
+          }
+          return JSON.stringify("#ERR");
+        });
+
+        r = r.replace(/[A-Z]+\d+/g, (ref)=>{
+          const val = sheet.valeurCalculee(ref);
+          if (typeof val === "number") return val;
+          if (val === "" || val === null || val === undefined) return 0;
+          return JSON.stringify(val);
+        });
+
+        const res = Function(`"use strict"; return (${r});`)();
+        if (typeof res === "string") {
+          try { return JSON.parse(res); } catch(e) { return res; }
+        }
+        return res;
+      } catch(err){
+        return "#ERR";
+      }
+    }
+    function nettoyerValeur(v, sheet){
+      v = v.trim();
+      if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) return v.slice(1,-1);
+      if (/^[A-Z]+\d+$/.test(v)) return sheet.valeurCalculee(v);
+      const n = Number(v.replace(",","."));
+      return isNaN(n) ? v : n;
+    }
+    function evaluerRef(v, sheet){
+      if (/^[A-Z]+\d+$/.test(v)) return sheet.valeurCalculee(v);
+      const n = Number(v.replace(",","."));
+      return isNaN(n) ? v.replace(/^["']|["']$/g,"") : n;
+    }
+    function evaluerComparaison(cond, sheet){
+      const m = cond.match(/^(.+?)(>=|<=|<>|=|>|<)(.+)$/);
+      if (!m) return false;
+      const a = evaluerRef(m[1].trim(), sheet);
+      const op = m[2];
+      const b = evaluerRef(m[3].trim(), sheet);
+      switch(op){
+        case ">": return a>b;
+        case "<": return a<b;
+        case ">=": return a>=b;
+        case "<=": return a<=b;
+        case "=": return a==b;
+        case "<>": return a!=b;
+      }
+      return false;
+    }
+    function resoudrePlage(a, sheet){
+      a = a.trim();
+      const m = a.match(/^([A-Z]+)(\d+):([A-Z]+)(\d+)$/);
+      const valeurs = [];
+      if (m){
+        const cDeb = col2n(m[1]), cFin = col2n(m[3]), lDeb = +m[2], lFin = +m[4];
+        for (let c=cDeb; c<=cFin; c++){
+          for (let l=lDeb; l<=lFin; l++){
+            valeurs.push(sheet.valeurCalculee(n2col(c)+l));
+          }
+        }
+      } else if (/^[A-Z]+\d+$/.test(a)){
+        valeurs.push(sheet.valeurCalculee(a));
+      } else {
+        const n = Number(a.replace(",","."));
+        valeurs.push(isNaN(n) ? a : n);
+      }
+      return valeurs;
+    }
+    function resoudrePlageArgs(args, sheet){
+      const liste = args.split(/[;,]/);
+      const valeurs = [];
+      liste.forEach(a=>{ valeurs.push(...resoudrePlage(a, sheet)); });
+      return valeurs;
+    }
+    function col2n(s){
+      let n = 0;
+      for (const c of s) n = n*26 + (c.charCodeAt(0)-64);
+      return n;
+    }
+    function n2col(n){
+      let s = "";
+      while(n>0){
+        const r = (n-1)%26;
+        s = String.fromCharCode(65+r) + s;
+        n = Math.floor((n-1)/26);
+      }
+      return s;
+    }
+
+    function verifierTachesExcel(){
+      TACHES_EXCEL.forEach(t=>{
+        const bloc = $("te-"+t.id);
+        const r = t.verifier(Tableur);
+        if (r.ok){
+          if (!Etat.tachesExcel[t.id] || !Etat.tachesExcel[t.id].reussi) {
+            Etat.tachesExcel[t.id] = {
+              reussi:true, note:1,
+              formule: Tableur.formule(t.cellCible)
+            };
+          }
+          bloc.classList.add("reussie");
+          bloc.querySelector(".tache-efficacite").textContent = "Réussie · 100 %";
+        } else {
+          bloc.classList.remove("reussie");
+          bloc.querySelector(".tache-efficacite").textContent = "En cours";
+        }
+      });
+      majProgression();
+    }
+
+    /* ==========================================================
+       SOUMISSION + RÉSULTATS
+       ========================================================== */
+    function calculerResultats(){
+      const wordDetails = TACHES_WORD.map(t=>{
+        const etat = Etat.tachesWord[t.id];
+        const indice = Etat.indicesUtilises[t.id];
+        if (etat && etat.reussi) return { section:"word", ...t, reussi:true, note:1, indiceUtilise:!!indice };
+        return { section:"word", ...t, reussi:false, note:0, indiceUtilise:!!indice };
+      });
+      const wordScore = wordDetails.reduce((s,w)=>s+w.note,0);
+
+      const francaisDetails = TACHES_FRANCAIS.map(t=>{
+        const etat = Etat.tachesFrancais[t.id];
+        const indice = Etat.indicesUtilises[t.id];
+        const choisi = etat ? etat.choisi : null;
+        const reussi = !!(etat && etat.reussi);
+        return {
+          section:"francais",
+          id:t.id,
+          titre:"Question "+t.id.replace("F",""),
+          description: t.question.replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim(),
+          indice:t.indice,
+          bonneReponse:t.bonneReponse,
+          choix:t.choix,
+          reussi, note: reussi ? 1 : 0,
+          choixCandidat: choisi,
+          indiceUtilise:!!indice
+        };
+      });
+      const francaisScore = francaisDetails.reduce((s,f)=>s+f.note,0);
+
+      const excelDetails = TACHES_EXCEL.map(t=>{
+        const etat = Etat.tachesExcel[t.id];
+        const indice = Etat.indicesUtilises[t.id];
+        if (etat && etat.reussi) return { section:"excel", ...t, reussi:true, note:1, formuleFinale: etat.formule, indiceUtilise:!!indice };
+        return { section:"excel", ...t, reussi:false, note:0, formuleFinale: Tableur.formule(t.cellCible), indiceUtilise:!!indice };
+      });
+      const excelScore = excelDetails.reduce((s,e)=>s+e.note,0);
+
+      const totalScore = wordScore + francaisScore + excelScore;
+      const totalMax = TACHES_WORD.length + TACHES_FRANCAIS.length + TACHES_EXCEL.length;
+
+      return {
+        totalScore, totalMax,
+        parSection:{
+          word:{ nom:"Microsoft Word", score: wordScore, max: TACHES_WORD.length },
+          francais:{ nom:"Français", score: francaisScore, max: TACHES_FRANCAIS.length },
+          excel:{ nom:"Microsoft Excel", score: excelScore, max: TACHES_EXCEL.length }
+        },
+        details:{ word: wordDetails, francais: francaisDetails, excel: excelDetails }
+      };
+    }
+
+    function afficherResultats(res, auto, forcee){
+      const pct = Math.round((res.totalScore / res.totalMax) * 100);
+      $("pct-global").textContent = pct + " %";
+      $("cercle-score").style.setProperty("--pct", pct + "%");
+      let verdict = "";
+      if (forcee) verdict = "Soumission automatique suite au nombre d'incidents de surveillance.";
+      else if (auto) verdict = "Le temps est écoulé; le test a été soumis automatiquement.";
+      else if (pct >= 80) verdict = "Excellent résultat — bien au-dessus du seuil de 65 %.";
+      else if (pct >= 65) verdict = "Seuil de 65 % atteint — profil compétent.";
+      else if (pct >= 50) verdict = "Résultat marginal — en-dessous du seuil indicatif de 65 %.";
+      else verdict = "Résultat insuffisant — seuil de 65 % non atteint.";
+      $("verdict-global").textContent = verdict;
+
+      const nbIndices = Object.keys(Etat.indicesUtilises).length;
+      const complementIndice = nbIndices === 0
+        ? "Aucun indice consulté."
+        : `${nbIndices} indice${nbIndices>1?"s":""} consulté${nbIndices>1?"s":""} durant l'évaluation.`;
+      $("complement-global").textContent = `Score brut : ${res.totalScore} / ${res.totalMax} questions réussies (notation binaire 0 % / 100 % par question). ${complementIndice}`;
+      $("titre-resultat").textContent = `Résultats — ${Etat.candidat.nom || "Candidat"}`;
+
+      const grille = $("grille-sections");
+      grille.innerHTML = "";
+      Object.keys(res.parSection).forEach(k=>{
+        const s = res.parSection[k];
+        const p = Math.round((s.score / s.max) * 100);
+        const div = document.createElement("div");
+        div.className = "carte-section";
+        div.innerHTML = `
+          <h3>${s.nom}</h3>
+          <div class="mini-voie"><div class="mini-jauge" style="width:${p}%"></div></div>
+          <div class="score-txt">${s.score} / ${s.max} tâches</div>
+          <div class="detail">${p} % de réussite</div>
+        `;
+        grille.appendChild(div);
+      });
+
+      afficherBenchmarks(res);
+      afficherIntegrite(forcee);
+
+      const corr = $("corrections");
+      corr.innerHTML = "";
+      res.details.word.forEach(d=>{
+        const classe = d.reussi ? "bonne" : "mauvaise";
+        const label = d.reussi ? "Réussie (100 %)" : "Non complétée (0 %)";
+        const bloc = document.createElement("div");
+        bloc.className = "correction-item "+classe;
+        bloc.innerHTML = `
+          <div class="etat ${classe}">Word — ${escapeHtml(d.titre)} : ${label}</div>
+          <div><strong>Attendu :</strong> ${escapeHtml(d.description)}</div>
+          <div><strong>Indice consulté :</strong> ${d.indiceUtilise ? "Oui" : "Non"}</div>
+          ${d.reussi?"":`<div class="tip"><strong>Rappel d'indice :</strong> ${d.indice}</div>`}
+        `;
+        corr.appendChild(bloc);
+      });
+      res.details.francais.forEach(d=>{
+        const classe = d.reussi ? "bonne" : "mauvaise";
+        const label = d.reussi ? "Bonne réponse (100 %)" : (d.choixCandidat ? "Mauvaise réponse (0 %)" : "Sans réponse (0 %)");
+        const bonneTexte = (d.choix.find(c=>c.id===d.bonneReponse)||{}).texte || "—";
+        const choisieTexte = d.choixCandidat
+          ? ((d.choix.find(c=>c.id===d.choixCandidat)||{}).texte || "—")
+          : "<em>aucune réponse sélectionnée</em>";
+        const bloc = document.createElement("div");
+        bloc.className = "correction-item "+classe;
+        bloc.innerHTML = `
+          <div class="etat ${classe}">Français — ${escapeHtml(d.titre)} : ${label}</div>
+          <div><strong>Énoncé :</strong> ${escapeHtml(d.description)}</div>
+          <div><strong>Votre réponse :</strong> ${d.choixCandidat ? (d.choixCandidat.toUpperCase()+" — "+escapeHtml(choisieTexte)) : choisieTexte}</div>
+          <div><strong>Bonne réponse :</strong> ${d.bonneReponse.toUpperCase()} — ${escapeHtml(bonneTexte)}</div>
+          <div><strong>Indice consulté :</strong> ${d.indiceUtilise ? "Oui" : "Non"}</div>
+          ${d.reussi?"":`<div class="methode-analyse"><strong>Explication :</strong> ${d.indice}</div>`}
+        `;
+        corr.appendChild(bloc);
+      });
+      res.details.excel.forEach(d=>{
+        const classe = d.reussi ? "bonne" : "mauvaise";
+        const label = d.reussi ? "Réussie (100 %)" : "Non complétée (0 %)";
+        const bloc = document.createElement("div");
+        bloc.className = "correction-item "+classe;
+        bloc.innerHTML = `
+          <div class="etat ${classe}">Excel — ${escapeHtml(d.titre)} : ${label}</div>
+          <div><strong>Attendu :</strong> ${escapeHtml(d.description)}</div>
+          <div><strong>Formule saisie :</strong> ${d.formuleFinale ? escapeHtml(d.formuleFinale) : "<em>aucune</em>"}</div>
+          <div><strong>Indice consulté :</strong> ${d.indiceUtilise ? "Oui" : "Non"}</div>
+          ${d.reussi?"":`<div class="tip"><strong>Rappel d'indice :</strong> ${d.indice}</div>`}
+        `;
+        corr.appendChild(bloc);
+      });
+
+      changerEcran("resultats");
+    }
+
+    function afficherBenchmarks(res){
+      const cont = $("benchmarks");
+      cont.innerHTML = "";
+      const lignes = [
+        { cle:"word",     pct: res.parSection.word.score / res.parSection.word.max },
+        { cle:"francais", pct: res.parSection.francais.score / res.parSection.francais.max },
+        { cle:"excel",    pct: res.parSection.excel.score / res.parSection.excel.max },
+        { cle:"global",   pct: res.totalScore / res.totalMax }
+      ];
+      lignes.forEach(l=>{
+        const b = BENCHMARK[l.cle];
+        const p25 = Math.round(b.p25*100);
+        const med = Math.round(b.mediane*100);
+        const p75 = Math.round(b.p75*100);
+        const cand = Math.round(l.pct*100);
+        const div = document.createElement("div");
+        div.className = "bm-ligne";
+        div.innerHTML = `
+          <div class="nom">${b.nom}</div>
+          <div class="bm-piste" title="Médiane : ${med} %  ·  P25 : ${p25} %  ·  P75 : ${p75} %">
+            <span class="seuil" style="left:${p25}%"></span>
+            <span class="seuil mediane" style="left:${med}%"></span>
+            <span class="seuil" style="left:${p75}%"></span>
+            <span class="candidat" style="left:${cand}%"></span>
+          </div>
+          <div class="bm-pct">${cand} %</div>
+        `;
+        cont.appendChild(div);
+      });
+    }
+
+    function afficherIntegrite(forcee){
+      const bloc = $("integrite-sommaire");
+      const icone = $("icone-verdict");
+      const txt = $("texte-integrite");
+      bloc.classList.remove("valide","attention","critique");
+      const n = Etat.violations.length;
+      let niveau = "valide", msg = "", ico = "✓";
+      if (n === 0){
+        niveau = "valide";
+        msg = `<strong>Aucun incident détecté.</strong> Le candidat est resté dans l'environnement d'évaluation tout au long de la séance.`;
+      } else if (n < Etat.maxViolations) {
+        niveau = "attention"; ico = "!";
+        msg = `<strong>${n} incident${n>1?"s":""} mineur${n>1?"s":""} détecté${n>1?"s":""}.</strong> Résultat à interpréter avec nuance; le candidat a été averti à chaque incident.`;
+      } else {
+        niveau = "critique"; ico = "✗";
+        msg = `<strong>Seuil de ${Etat.maxViolations} incidents atteint.</strong> Le test a été soumis automatiquement. Prévoir un complément d'évaluation (ex. test en présentiel).`;
+      }
+      bloc.classList.add(niveau);
+      icone.textContent = ico;
+      txt.innerHTML = msg;
+
+      const cont = $("liste-incidents-conteneur");
+      cont.innerHTML = "";
+      if (Etat.violations.length){
+        const ul = document.createElement("ul");
+        ul.className = "liste-incidents";
+        Etat.violations.forEach(v=>{
+          const li = document.createElement("li");
+          if (v.grave) li.classList.add("grave");
+          const h = new Date(v.horodatage).toLocaleTimeString("fr-CA");
+          li.innerHTML = `${escapeHtml(v.description)} <span class="horodatage">[${h}]</span>`;
+          ul.appendChild(li);
+        });
+        cont.appendChild(ul);
+      } else {
+        cont.innerHTML = `<p class="muted">Aucun événement à signaler.</p>`;
+      }
+    }
+
+    function escapeHtml(s){
+      return String(s).replace(/[&<>"']/g, (c)=>({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    function soumettreTest(auto=false, forcee=false){
+      if (Etat.testSoumis) return;
+      Etat.testSoumis = true;
+      clearInterval(Etat.chrono);
+      Surveillance.arreter();
+      const res = calculerResultats();
+      afficherResultats(res, auto, forcee);
+      Session.liberer();
+      try { if (document.fullscreenElement) document.exitFullscreen(); } catch(e){}
+    }
+
+    /* ==========================================================
+       DÉMARRAGE
+       ========================================================== */
+    function passerAuTest(){
+      Etat.candidat.nom = "Candidat anonyme";
+      Etat.candidat.courriel = "";
+      Etat.candidat.poste = "Agent(e) administratif(ve)";
+      Etat.candidat.identifiant = "";
+      Etat.debutIso = new Date();
+      $("aff-candidat").textContent = Etat.candidat.nom;
+      $("aff-debut").textContent = Etat.debutIso.toLocaleTimeString("fr-CA");
+      $("id-session").textContent = Etat.sessionId.split("-")[1];
+
+      construireFrancais();
+      construireWord();
+      construireExcel();
+
+      changerEcran("test");
+      afficherSection("francais");
+      majProgression();
+
+      try {
+        const el = document.documentElement;
+        if (el.requestFullscreen) el.requestFullscreen().catch(()=>{});
+      } catch(e){}
+
+      Session.init();
+      Surveillance.demarrer();
+      demarrerChrono();
+    }
+
+    /* ==========================================================
+       ÉVÉNEMENTS
+       ========================================================== */
+    function majBoutonDemarrer(){
+      const tousConsentis = $$(".consent-chk").every(c=>c.checked);
+      $("btn-demarrer").disabled = !tousConsentis;
+    }
+    $$(".consent-chk").forEach(c=>c.addEventListener("change", majBoutonDemarrer));
+
+    $("btn-demarrer").addEventListener("click", passerAuTest);
+    $("btn-suiv-section").addEventListener("click", allerSectionSuivante);
+    $("btn-prec-section").addEventListener("click", allerSectionPrecedente);
+    $$(".etape-pas").forEach(el=>{
+      el.addEventListener("click", ()=>{
+        const cible = el.dataset.etape;
+        if (cible && cible !== Etat.sectionActive) afficherSection(cible);
+      });
+    });
+    $("btn-soumettre").addEventListener("click", ()=>{
+      if (!confirm("Voulez-vous soumettre vos réponses de façon définitive ?")) return;
+      soumettreTest(false, false);
+    });
+    $("btn-reset").addEventListener("click", ()=>{
+      if (!confirm("Abandonner et retourner à l'écran d'accueil ?")) return;
+      location.reload();
+    });
+    $("btn-recommencer").addEventListener("click", ()=>location.reload());
+    $("btn-continuer-avert").addEventListener("click", ()=>{
+      $("voile-avertissement").classList.remove("visible");
+      suspendreChrono(false);
+    });
+    $("btn-fermer-session").addEventListener("click", ()=>{
+      Session.liberer();
+      document.body.innerHTML = "<div style='padding:40px;text-align:center;font-family:sans-serif'><h1>Session fermée</h1><p>Vous pouvez fermer cet onglet.</p></div>";
+    });
+    $("btn-voir-resultats").addEventListener("click", ()=>{
+      $("voile-fin-incidents").classList.remove("visible");
+      soumettreTest(false, true);
+    });
+    $("btn-tableau-annuler").addEventListener("click", fermerDialogueTableau);
+    $("btn-tableau-inserer").addEventListener("click", insererTableau);
+
+    window.addEventListener("beforeunload", (e)=>{
+      if (Etat.ecran === "test" && !Etat.testSoumis) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+
+    majBoutonDemarrer();
+  })();
+  </script>
+</body>
+</html>
